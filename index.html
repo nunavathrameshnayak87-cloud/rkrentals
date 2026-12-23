@@ -35,6 +35,7 @@ nav button.on{color:#1d4ed8;background:#e8eefc}
 .acts button{margin:0;border:0;border-radius:14px;padding:1rem .5rem;background:linear-gradient(160deg,#0b5563,#127c71)}
 .acts button+button{background:linear-gradient(160deg,#1d4ed8,#4338ca)}
 .acts small{display:block;font-weight:400}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 .steps{margin:.3rem 0 0;padding-left:1.2rem}
 .help{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 .help .ic{display:inline-flex;width:2.6rem;height:2.6rem;border-radius:50%;align-items:center;justify-content:center;background:#1d4ed8}
@@ -85,9 +86,9 @@ function form(reg){const admin=page==='admin';return '<div class="panel"><h2>'+(
 const stat=(n,l)=>'<div class="stat"><b>'+n+'</b>'+l+'</div>';
 function dash(){const r=S.role,H=S.homes;if(r==='owner')return '';
 if(r==='admin')return '<div class="stats">'+stat(H.length,'మొత్తం ఇళ్లు')+stat(H.filter(h=>h.live).length,'Live')+stat(H.filter(h=>!h.live).length,'Hidden')+stat(S.users.length,'Users')+stat(S.pays.length,'Pending payments')+stat('₹'+S.total,'Total')+'</div>';
-let t='<div class="stats">'+stat(H.length,'అందుబాటులో ఇళ్లు')+stat(new Set(H.map(h=>h.district)).size,'Districts')+stat(H.length?'₹'+Math.min(...H.map(h=>+h.rent)):'-','నుంచి అద్దె')+'</div>';
+let t='';
 if(!r)t+='<div class="acts">'+go('Need House<small>అద్దె ఇల్లు కావాలి</small>','auth','','data-who="tenant" data-nav')+go('Add House<small>మీ ఇల్లు post చేయండి</small>','auth','','data-who="owner" data-nav')+'</div>';
-return t+'<div class="panel"><b>ఎలా పని చేస్తుంది?</b><ol class="steps"><li>District ఎంచుకుని ఇళ్లు చూడండి</li><li>Register / Login అవ్వండి</li><li>₹100 చెల్లించి owner number తీసుకోండి</li></ol></div>'}
+return t+'<div class="panel"><b>ఎలా పని చేస్తుంది?</b><ol class="steps"><li>District ఎంచుకుని ఇళ్లు చూడండి</li><li>Register / Login అవ్వండి</li></ol></div>'}
 function view(){const r=S.role;
 if(page==='detail'){const h=S.homes.find(x=>x.id===sel);if(h)return detail(h);page='home'}
 if(!r){
@@ -102,7 +103,7 @@ t+=btn('Refresh','view',{},'alt')+btn('Logout','logout',{},'red');
 if(r==='admin')t+='<h2>ఇళ్లు</h2><div class="grid">'+(S.homes.map(card).join('')||'<p>ఇళ్లు లేవు.</p>')+'</div>';
 return t}
 if(r==='admin'&&page==='pays')return S.pays.map(p=>'<div class="panel">'+p.kind+'<br>'+esc(p.who)+'<br>UTR '+esc(p.utr)+btn('Approve','verify',{id:p.id,ok:true})+btn('Reject','verify',{id:p.id,ok:false},'red')+'</div>').join('')||'<p>Pending payments లేవు.</p>';
-if(r==='admin'&&page==='users')return S.users.map(x=>'<div class="panel">'+esc(x.name)+' ('+x.role+') '+esc(x.phone)+btn(x.blocked?'Unblock':'Block','user',{id:x.id},'alt')+field('p'+x.id,'కొత్త password')+btn('Reset password','user',{id:x.id,reset:true})+'</div>').join('');
+if(r==='admin'&&page==='users')return S.users.map(x=>'<div class="panel">'+esc(x.name)+' ('+x.role+') '+esc(x.phone)+'<div class="pair">'+btn(x.blocked?'Unblock':'Block','user',{id:x.id},'alt')+btn('Remove','removeuser',{id:x.id,op:'delete'},'red')+'</div>'+field('p'+x.id,'కొత్త password')+btn('Reset password','user',{id:x.id,reset:true})+'</div>').join('');
 return dash()+(r==='owner'?'<h2>నా ఇళ్లు</h2>':'<h2>అద్దె ఇళ్లు</h2>')+'<select id="dist" aria-label="District"><option value="">అన్ని districts</option>'+opts+'</select><div id="list" class="grid"></div>'}
 function list(){$('list').innerHTML=S.homes.filter(h=>!dist||h.district===dist).map(card).join('')||'<p>ఇక్కడ ఇంకా ఇళ్లు లేవు.</p>'}
 function draw(){$('adm').style.display=$('ceo').style.display=S.role?'none':'block';$('app').innerHTML=view();
