@@ -29,6 +29,10 @@ nav button{background:#fff;border:0;color:#10233f;margin:0}
 nav button.on{color:#1d4ed8;background:#e8eefc}
 #msg{position:fixed;bottom:4.6rem;left:1rem;right:1rem;text-align:center;background:#10233f;color:#fff;border-radius:10px;padding:.6rem;margin:0}
 #msg:empty{display:none}
+.thumbs{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
+.thumb{position:relative;width:6.5rem;height:6.5rem}
+.thumb img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.thumb button{position:absolute;top:.2rem;right:.2rem;width:1.8rem;height:1.8rem;padding:0;margin:0;border:0;border-radius:50%;background:#c62828;color:#fff;font-size:1rem;line-height:1}
 </style></head><body>
 <header class="banner"><button id="adm" data-go="who" data-nav>Login / Register</button>
 <svg viewBox="0 0 56 40" aria-hidden="true"><path d="M28 0 56 22h-8v18H34V27H22v13H8V22H0z"/></svg>
@@ -43,6 +47,7 @@ const FEE=49;
 const QR='https://drive.google.com/thumbnail?id=14jogXD0JqZ4vquq-AiDD1pXv3jVXw9bq&sz=w800',UPI='9652729260-4@ybl';
 const DIST=['Adilabad','Bhadradri Kothagudem','Hanumakonda','Hyderabad','Jagtial','Jangaon','Jayashankar Bhupalpally','Jogulamba Gadwal','Kamareddy','Karimnagar','Khammam','Kumuram Bheem Asifabad','Mahabubabad','Mahabubnagar','Mancherial','Medak','Medchal-Malkajgiri','Mulugu','Nagarkurnool','Nalgonda','Narayanpet','Nirmal','Nizamabad','Peddapalli','Rajanna Sircilla','Rangareddy','Sangareddy','Siddipet','Suryapet','Vikarabad','Wanaparthy','Warangal','Yadadri Bhuvanagiri'];
 let S={token:'',role:'',homes:[]},busy=false,page='home',who='tenant',dist='',sel='',want='';
+let picked=[];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const opts=DIST.map(d=>'<option>'+d+'</option>').join('');
 const pic=p=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(p)+'&sz=w800';
@@ -61,9 +66,9 @@ if(d.op==='delete'&&b.textContent!=='Confirm delete'){b.textContent='Confirm del
 if(a==='pay')d.utr=$('utr').value.trim();
 if(d.op==='rent')d.rent=$('r'+d.id).value;
 if(d.reset){d.pass=$('p'+d.id).value;if(!d.pass)return}
-call(a,d,a==='logout'?()=>{page='home';want=''}:null)});
+call(a,d,a==='logout'?()=>{page='home';want='';picked=[]}:null)});
 
-const card=h=>'<article class="card"><img src="'+pic(h.photos[0])+'" alt="Photo" data-go="detail" data-id="'+h.id+'"><div><span class="price">₹'+h.rent+'</span> / నెల<br><b>'+esc(h.type)+', '+esc(h.area)+'</b><br>'+esc(h.district)+go('Photos చూడండి','detail','alt','data-id="'+h.id+'"')+'</div></article>';
+const card=h=>'<article class="card"><img src="'+pic(h.photos[0])+'" alt="Photo" data-go="detail" data-id="'+h.id+'"><div><span class="price">₹'+h.rent+'</span> / నెల<br><b>'+esc(h.type)+', '+esc(h.area)+'</b><br>'+esc(h.district)+go('Photos చూడండి','detail','alt','data-id="'+h.id+'"')+(S.role==='admin'?btn('Remove home','home',{id:h.id,op:'delete'},'red'):'')+'</div></article>';
 function payBox(h,title){if(h.pay==='pending')return '<div class="panel">Payment verify అవుతోంది. కొంతసేపటి తర్వాత Refresh నొక్కండి.'+btn('Refresh','view')+'</div>';
 return '<div class="panel"><h2>'+title+'</h2>'+(h.pay==='rejected'?'<p>Payment reject అయింది. సరైన UTR ఇవ్వండి.</p>':'')+'<img class="qr" src="'+QR+'" alt="UPI QR"><p>NUNAVATH RAMESH<br>'+UPI+'</p><a class="btn alt" href="upi://pay?pa='+UPI+'&pn=RK%20Rentals&am='+FEE+'&cu=INR">UPI app తో ₹'+FEE+' pay చేయండి</a>'+field('utr','12 అంకెల UTR')+btn('Payment submit చేయండి','pay',{home:h.id})+'</div>'}
 function detail(h){const r=S.role;let x='';
@@ -81,23 +86,26 @@ if(page==='who')return '<h2>మీరు ఎవరు?</h2>'+go('నా illu ren
 if(page==='auth')return '<h2>'+(who==='owner'?'Owner':'Tenant')+'</h2>'+go('Login','login')+go('Register','reg','alt');
 if(page==='login'||page==='admin')return form(false);
 if(page==='reg')return form(true)}
-if((r==='owner'||r==='admin')&&page==='add')return '<div class="panel"><h2>కొత్త illu post చేయండి</h2><select id="district"><option value="">District ఎంచుకోండి</option>'+opts+'</select><select id="type"><option>Room</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option></select>'+field('area','Area / ఊరు')+field('rent','నెల అద్దె ₹','number')+'<label>Photos (1 నుంచి 5)<input id="ph" type="file" accept="image/*" multiple></label><button id="add">'+(r==='admin'?'Post చేయండి':'తర్వాత: payment')+'</button></div>';
+if((r==='owner'||r==='admin')&&page==='add')return '<div class="panel"><h2>కొత్త illu post చేయండి</h2><select id="district"><option value="">District ఎంచుకోండి</option>'+opts+'</select><select id="type"><option>Room</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option></select>'+field('area','Area / ఊరు')+field('rent','నెల అద్దె ₹','number')+(r==='admin'?field('ophone','Owner phone (10 అంకెలు)','tel'):'')+'<label>Photos (1 నుంచి 5)<input id="ph" type="file" accept="image/*" multiple></label><div id="thumbs" class="thumbs"></div><button id="add">'+(r==='admin'?'Post చేయండి':'తర్వాత: payment')+'</button></div>';
 if(r&&page==='acct'){let t='<h2>'+esc(S.name)+'</h2>';
 if(r==='admin')t+=go('Payments ('+S.pays.length+'), ₹'+S.total,'pays')+go('Users ('+S.users.length+')','users','alt');
 return t+btn('Refresh','view',{},'alt')+btn('Logout','logout',{},'red')}
 if(r==='admin'&&page==='pays')return S.pays.map(p=>'<div class="panel">'+p.kind+'<br>'+esc(p.who)+'<br>UTR '+esc(p.utr)+btn('Approve','verify',{id:p.id,ok:true})+btn('Reject','verify',{id:p.id,ok:false},'red')+'</div>').join('')||'<p>Pending payments లేవు.</p>';
-if(r==='admin'&&page==='users')return S.users.map(x=>'<div class="panel">'+esc(x.name)+' ('+x.role+') '+esc(x.phone)+btn(x.blocked?'Unblock':'Block','user',{id:x.id},'alt')+field('p'+x.id,'కొత్త password')+btn('Reset password','user',{id:x.id,reset:true})+'</div>').join('');
-return (r==='owner'?'<h2>నా ఇళ్లు</h2>':'<h2>అద్దె ఇళ్లు</h2>')+'<select id="dist" aria-label="District"><option value="">అన్ని districts</option>'+opts+'</select><div id="list" class="grid"></div>'}
+if(r==='admin'&&page==='users')return S.users.map(x=>'<div class="panel">'+esc(x.name)+' ('+x.role+') '+esc(x.phone)+btn(x.blocked?'Unblock':'Block','user',{id:x.id},'alt')+field('p'+x.id,'కొత్త password')+btn('Reset password','user',{id:x.id,reset:true})+btn('Remove user','removeuser',{id:x.id,op:'delete'},'red')+'</div>').join('');
+const ceo=r==='admin'?'<div class="panel"><h2>CEO Panel</h2>'+go('Add home','add')+go('Payments ('+S.pays.length+'), ₹'+S.total,'pays','alt')+go('Users - Block / Reset password ('+S.users.length+')','users','alt')+btn('Refresh','view',{},'alt')+'</div>':'';
+return ceo+(r==='owner'?'<h2>నా ఇళ్లు</h2>':'<h2>అద్దె ఇళ్లు</h2>')+'<select id="dist" aria-label="District"><option value="">అన్ని districts</option>'+opts+'</select><div id="list" class="grid"></div>'}
 function list(){$('list').innerHTML=S.homes.filter(h=>!dist||h.district===dist).map(card).join('')||'<p>ఇక్కడ ఇంకా ఇళ్లు లేవు.</p>'}
 function draw(){$('adm').style.display=$('ceo').style.display=S.role?'none':'block';$('app').innerHTML=view();
 const tab=(l,p,extra)=>go(l,p,page===p?'on':'','data-nav '+(extra||''));
 $('nav').innerHTML=tab('Home','home')+(S.role==='owner'?tab('Add illu','add'):S.role==='admin'?tab('Add home','add'):S.role?'':tab('Add illu','auth','data-who="owner"'))+(S.role?tab('Account','acct'):tab('Login','who'));
 if($('like'))$('like').addEventListener('click',()=>{want=sel});
 if($('dist')){$('dist').value=dist;$('dist').onchange=()=>{dist=$('dist').value;list()};list()}
-if($('send'))$('send').onclick=()=>{const admin=page==='admin';call(page==='reg'?'register':'login',{role:admin?'admin':who,name:$('name')?$('name').value.trim():'',phone:admin?'admin':$('phone').value.trim(),pass:$('pass').value},()=>{page=admin?'acct':want&&who==='tenant'?'detail':who==='owner'?'add':'home';if(want)sel=want})};
-if($('add'))$('add').onclick=async()=>{if(!$('district').value){$('msg').textContent='District ఎంచుకోండి';return}
-try{const photos=await Promise.all([...$('ph').files].slice(0,5).map(shrink)),old=S.homes.map(h=>h.id);
-call('add',{district:$('district').value,type:$('type').value,area:$('area').value.trim(),rent:$('rent').value,photos:photos},r=>{const n=r.homes.find(h=>!old.includes(h.id));page=n?'detail':'home';if(n)sel=n.id})}catch(e){$('msg').textContent='Photo open కాలేదు. JPG వాడండి.'}}}
+if($('send'))$('send').onclick=()=>{const admin=page==='admin';call(page==='reg'?'register':'login',{role:admin?'admin':who,name:$('name')?$('name').value.trim():'',phone:admin?'admin':$('phone').value.trim(),pass:$('pass').value},()=>{page=admin?'home':want&&who==='tenant'?'detail':who==='owner'?'add':'home';if(want)sel=want})};
+if($('ph')){thumbs();$('ph').onchange=()=>{const all=picked.concat([...$('ph').files]);picked=all.slice(0,5);$('ph').value='';$('msg').textContent=all.length>5?'5 photos మాత్రమే':'';thumbs()}}
+if($('add'))$('add').onclick=async()=>{if(!picked.length){$('msg').textContent='కనీసం 1 photo పెట్టండి';return}if(!$('district').value){$('msg').textContent='District ఎంచుకోండి';return}
+try{const photos=await Promise.all(picked.map(shrink)),old=S.homes.map(h=>h.id);
+call('add',{district:$('district').value,type:$('type').value,area:$('area').value.trim(),rent:$('rent').value,photos:photos,phone:$('ophone')?$('ophone').value.trim():''},r=>{picked=[];const n=r.homes.find(h=>!old.includes(h.id));page=n?'detail':'home';if(n)sel=n.id})}catch(e){$('msg').textContent='Photo open కాలేదు. JPG వాడండి.'}}}
+function thumbs(){const t=$('thumbs');t.innerHTML='';picked.forEach((f,i)=>{const d=document.createElement('div'),m=document.createElement('img'),x=document.createElement('button');d.className='thumb';m.src=URL.createObjectURL(f);m.onload=()=>URL.revokeObjectURL(m.src);m.alt=f.name;x.type='button';x.textContent='✕';x.setAttribute('aria-label','Photo remove');x.onclick=()=>{picked.splice(i,1);thumbs()};d.append(m,x);t.append(d)})}
 async function shrink(f){const i=await createImageBitmap(f),k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.75).split(',')[1]}
 call('view');
 </script></body></html>
