@@ -58,6 +58,127 @@ body,button,input,select,textarea,.btn{font-family:'DM Sans','Noto Sans Telugu',
 :lang(te),h2,h3,p,button,.btn,label{ text-rendering:optimizeLegibility }
 @media(max-width:700px){.home-intro{padding:23px}.home-intro h2{font-size:1.75rem}.stats .panel b{font-size:1.55rem}}
 
+
+/* RK RENTALS — Signature Navy / Emerald / Champagne theme */
+:root{
+  --ink:#101d2b;
+  --muted:#435365;
+  --gold:#d6a84f;
+  --gold2:#f5d98e;
+  --cream:#edf2f4;
+  --paper:#ffffff;
+  --line:#cbd7dc;
+  --dark:#10283a;
+  --green:#087c68;
+}
+body{background:#edf2f4;color:#10283a;font-weight:600}
+.banner{
+  background:radial-gradient(ellipse at 82% 10%,#167b70 0,transparent 40%),
+             linear-gradient(115deg,#071b2b 0%,#10364a 58%,#14594f 100%);
+}
+.banner:before{
+  background:linear-gradient(90deg,rgba(4,18,31,.97),rgba(7,38,52,.86) 50%,rgba(5,45,48,.40)),
+             url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85') center 48%/cover;
+  opacity:1;
+}
+.banner p{color:#ffe3a1;font-weight:800;text-shadow:0 2px 9px #000c}
+#ceo{
+  top:16px;left:18px;right:auto;
+  background:#e0ad42;color:#10283a;border:1px solid #f6d987;
+  font-weight:900;box-shadow:0 7px 22px #0005;
+}
+#adm2{
+  top:16px;left:92px;right:auto;
+  background:#f5f8f8;color:#10283a;border:1px solid #d6b15e;
+  font-weight:900;box-shadow:0 7px 22px #0004;
+}
+#adm{
+  top:16px;right:18px;left:auto;
+  background:#fff;color:#111;border:1px solid #fff;
+  font-weight:900;
+}
+.home-intro{
+  background:linear-gradient(135deg,#ffffff 0%,#e7f0ef 100%);
+  border:1px solid #a9c7c4;
+  box-shadow:0 16px 38px #0b2a3b20;
+}
+.eyebrow{color:#087565;font-weight:900}
+.home-intro h2,h2,h3{color:#10283a;font-weight:900}
+.home-intro p,.section-head p{color:#344b5b;font-weight:700}
+.home-aside{
+  background:linear-gradient(145deg,#092337,#0b665c);
+  border:1px solid #d6a84f;
+  box-shadow:0 16px 36px #09233735;
+}
+.home-aside strong{color:#ffdc8c;text-shadow:0 2px 8px #00131e}
+.home-aside span{color:#f2f7f6;font-weight:700}
+.stats-bar{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:0;
+  margin:24px 0 28px;
+  overflow:hidden;
+  border:1px solid #b9cbd0;
+  border-radius:18px;
+  background:linear-gradient(110deg,#102d42,#14584f);
+  box-shadow:0 12px 28px #0a26351f;
+}
+.stats-bar .stat-item{
+  min-width:0;
+  padding:18px 20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:3px;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  margin:0;
+}
+.stats-bar .stat-item + .stat-item{border-left:1px solid #ffffff35}
+.stats-bar .stat-item b{
+  display:block;
+  color:#ffdc8c;
+  font-size:clamp(1.35rem,2.4vw,1.9rem);
+  line-height:1.2;
+  font-weight:900;
+  text-shadow:0 2px 8px #0005;
+}
+.stats-bar .stat-item span{
+  color:#f4f8f7;
+  font-size:.84rem;
+  font-weight:800;
+  line-height:1.35;
+}
+.property-details{
+  background:linear-gradient(135deg,#d9f1eb,#bce3d9)!important;
+  border:1px solid #4c9b8b!important;
+  color:#064f49!important;
+  font-weight:900!important;
+  box-shadow:0 5px 14px #075b501c!important;
+}
+.property-details:hover{
+  background:linear-gradient(135deg,#bce3d9,#93d1c2)!important;
+  border-color:#087565!important;
+  color:#063c39!important;
+}
+.card{border:1px solid #c6d5d8;box-shadow:0 10px 26px #0b2a3b18}
+.price{color:#087565;font-weight:900}
+button,.btn{font-weight:900}
+input,select,textarea{border-color:#9fb5bd;color:#10283a}
+nav{background:#081f30f7;border-top:1px solid #d6a84f}
+nav button.on,nav button:hover{background:#d6a84f;color:#10283a;border-color:#f5d98e}
+@media(max-width:700px){
+  #ceo{top:10px;left:10px}
+  #adm2{top:10px;left:82px}
+  #adm{top:10px;right:10px}
+  .stats-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats-bar .stat-item{padding:14px 13px}
+  .stats-bar .stat-item:nth-child(3){border-left:0;border-top:1px solid #ffffff35}
+  .stats-bar .stat-item:nth-child(4){border-top:1px solid #ffffff35}
+}
+
 </style>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script></head><body>
 <header class="banner"><button id="adm" data-go="who" data-nav>Login / Register</button>
@@ -66,7 +187,7 @@ body,button,input,select,textarea,.btn{font-family:'DM Sans','Noto Sans Telugu',
 <svg viewBox="0 0 56 40" aria-hidden="true"><path d="M28 0 56 22h-8v18H34V27H22v13H8V22H0z"/></svg>
 <h1>RK RENTALS</h1><p>తెలంగాణలో మీ కలల ఇల్లు… మీకు దగ్గరగా.</p></header>
 <main class="wrap"><div id="app">Loading...</div>
-<div class="panel">Help desk: <a href="tel:9652729260">9652729260</a><br><a href="mailto:rameshantony99@gmail.com">rameshantony99@gmail.com</a><p>Vidyanagar, Karimnagar, Telangana 505001</p><p><a href="https://nunavathrameshnayak87-cloud.github.io/rkrentals/about.html" target="_top">About Us</a> · <a href="https://nunavathrameshnayak87-cloud.github.io/rkrentals/contact.html" target="_top">Contact Us</a> · <a href="https://nunavathrameshnayak87-cloud.github.io/rkrentals/pricing.html" target="_top">Pricing</a> · <a href="https://nunavathrameshnayak87-cloud.github.io/rkrentals/terms.html" target="_top">Terms & Conditions</a> · <a href="https://nunavathrameshnayak87-cloud.github.io/rkrentals/privacy.html" target="_top">Privacy Policy</a> · <a href="https://nunavathrameshnayak87-cloud.github.io/rkrentals/refund.html" target="_top">Refund & Cancellation</a> · <a href="https://nunavathrameshnayak87-cloud.github.io/rkrentals/shipping.html" target="_top">Shipping & Delivery</a></p></div></main>
+<div class="panel">Help desk: <a href="tel:9652729260">9652729260</a><br><a href="mailto:rameshantony99@gmail.com">rameshantony99@gmail.com</a><p>Vidyanagar, Karimnagar, Telangana 505001</p><p><a href="https://nunavathrameshnayak87-cloud.github.io/rkrentals/about.html" target="_top">About Us</a> · <a href="https://nunavathrameshnayak87-cloud.github.io/rkrentals/contact.html" target="_top">Contact Us</a> · <a href="https://nunavathrameshnayak87-cloud.github.io/rkrentals/pricing.html" target="_top">Pricing</a> · <a href="https://nunavathrameshnayak87-cloud.github.io/rkrentals/terms.html" target="_top">Terms & Conditions</a> · <a href="https://nunavathrameshnayak87-cloud.github.io/rkrentals/privacy.html" target="_top">Privacy Policy</a> · <a href="https://nunavathrameshnayak87-cloud.github.io/rkrentals/refund.html" target="_top">Refund & Cancellation</a></p></div></main>
 <p id="msg" role="status"></p><nav id="nav"></nav>
 <script>
 // GitHub Pages lo vaadali ante ikkada Web App /exec URL pettandi
@@ -105,7 +226,7 @@ function openPay(o,home){if(!window.Razorpay){$('msg').textContent='Razorpay loa
 const z=new Razorpay({key:o.key,order_id:o.id,amount:o.amount,currency:'INR',name:'RK Rentals',description:'RK Rentals fee',handler:()=>call('check',{home:home},r=>checked(r,home))});
 z.open()}
 
-const card=h=>'<article class="card"><img src="'+pic(h.photos[0])+'" alt="Property photo" data-go="detail" data-id="'+h.id+'"><div><span class="eyebrow">'+esc(h.district)+'</span><div><span class="price">₹'+h.rent+'</span> <span style="color:#77736c;font-size:.85rem">/ నెల</span></div><b>'+esc(h.type)+', '+esc(h.area)+'</b>'+go('Property details చూడండి','detail','alt','data-id="'+h.id+'"')+(S.role==='admin'?btn('Remove home','home',{id:h.id,op:'delete'},'red'):'')+'</div></article>';
+const card=h=>'<article class="card"><img src="'+pic(h.photos[0])+'" alt="Property photo" data-go="detail" data-id="'+h.id+'"><div><span class="eyebrow">'+esc(h.district)+'</span><div><span class="price">₹'+h.rent+'</span> <span style="color:#77736c;font-size:.85rem">/ నెల</span></div><b>'+esc(h.type)+', '+esc(h.area)+'</b>'+go('Property details చూడండి','detail','property-details','data-id="'+h.id+'"')+(S.role==='admin'?btn('Remove home','home',{id:h.id,op:'delete'},'red'):'')+'</div></article>';
 function payBox(h,title){if(h.pay==='pending')return '<div class="panel">Payment verify అవుతోంది. కొంతసేపటి తర్వాత Refresh నొక్కండి.'+btn('Refresh','view')+'</div>';
 return '<div class="panel"><h2>'+title+'</h2>'+btn('₹'+FEE+' Pay చేయండి','order',{home:h.id})+(h.pay==='created'?'<p>Money cut అయ్యి ఉంటే:</p>'+btn('Payment status check','check',{home:h.id},'alt'):'')+'</div>'}
 function detail(h){const r=S.role;let x='';
@@ -146,7 +267,7 @@ if(r==='admin'&&page==='pays')return S.pays.map(p=>'<div class="panel">'+p.kind+
 if(r==='admin'&&page==='users')return S.users.map(x=>'<div class="panel">'+esc(x.name)+' ('+x.role+') '+esc(x.phone)+btn(x.blocked?'Unblock':'Block','user',{id:x.id},'alt')+btn(x.free?'Admin access తీసేయండి':'Admin access ఇవ్వండి','user',{id:x.id,op:'free'},'alt')+field('p'+x.id,'కొత్త password')+btn('Reset password','user',{id:x.id,reset:true})+btn('Remove user','removeuser',{id:x.id,op:'delete'},'red')+'</div>').join('');
 const ceo=r==='admin'?'<div class="panel"><h2>CEO Panel</h2>'+go('Add home','add')+go('Withdraw requests ('+S.wd.length+')','wd')+go('Payments ('+S.pays.length+'), ₹'+S.total,'pays','alt')+go('Users - Block / Reset password ('+S.users.length+')','users','alt')+btn('Refresh','view',{},'alt')+'</div>':'';
 const totalHomes=S.homes.length, districts=[...new Set(S.homes.map(h=>h.district).filter(Boolean))].length, minRent=S.homes.length?Math.min(...S.homes.map(h=>Number(h.rent)||0)):0;
-const homeIntro='<section class="home-hero"><div class="home-intro"><span class="eyebrow">Find a place to call home</span><h2>'+(r==='owner'?'మీ ఇళ్లను సులభంగా నిర్వహించండి':'మీ తదుపరి ఇల్లు ఇక్కడే మొదలవుతుంది')+'</h2><p>'+(r==='owner'?'మీ property listings, rent వివరాలు ఒకే చోట చూడండి.':'కరీంనగర్‌తో పాటు తెలంగాణ అంతటా ఇళ్లు, ఫ్లాట్లు మరియు rooms వెతకండి.')+'</p><div class="home-actions">'+(r==='owner'||r==='admin'?go('＋ కొత్త ఇల్లు జోడించండి','add'):go('Owner గా ఇల్లు పోస్ట్ చేయండి','auth','','data-who="owner"'))+(r==='tenant'||!r?go('Login / Register','who','alt'): '')+'</div></div><div class="home-aside"><span>RK RENTALS • PREMIUM HOMES</span><strong>Right home.<br>Right feeling.</strong><span>నమ్మకమైన అద్దె ఇళ్ల అన్వేషణకు మీ వేదిక.</span></div></section><div class="stats"><div class="panel"><b>'+totalHomes+'</b><span>మొత్తం listings</span></div><div class="panel"><b>'+districts+'</b><span>Districts covered</span></div><div class="panel"><b>'+(minRent?'₹'+minRent:'—')+'</b><span>Starting monthly rent</span></div><div class="panel"><b>24/7</b><span>Help desk support</span></div></div><div class="section-head"><div><span class="eyebrow">Explore properties</span><h2>'+(r==='owner'?'నా Property Listings':'మీ కోసం ఇళ్లు & Flats')+'</h2></div><p>మీకు సరిపోయే ప్రాంతాన్ని ఎంచుకోండి</p></div><select id="dist" aria-label="District"><option value="">అన్ని districts</option>'+opts+'</select><div id="list" class="grid"></div>';
+const homeIntro='<section class="home-hero"><div class="home-intro"><span class="eyebrow">Find a place to call home</span><h2>'+(r==='owner'?'మీ ఇళ్లను సులభంగా నిర్వహించండి':'మీ తదుపరి ఇల్లు ఇక్కడే మొదలవుతుంది')+'</h2><p>'+(r==='owner'?'మీ property listings, rent వివరాలు ఒకే చోట చూడండి.':'కరీంనగర్‌తో పాటు తెలంగాణ అంతటా ఇళ్లు, ఫ్లాట్లు మరియు rooms వెతకండి.')+'</p><div class="home-actions">'+(r==='owner'||r==='admin'?go('＋ కొత్త ఇల్లు జోడించండి','add'):go('Owner గా ఇల్లు పోస్ట్ చేయండి','auth','','data-who="owner"'))+(r==='tenant'||!r?go('Login / Register','who','alt'): '')+'</div></div><div class="home-aside"><span>RK RENTALS • PREMIUM HOMES</span><strong>Right home.<br>Right feeling.</strong><span>నమ్మకమైన అద్దె ఇళ్ల అన్వేషణకు మీ వేదిక.</span></div></section><div class="stats stats-bar"><div class="stat-item"><b>'+totalHomes+'</b><span>మొత్తం listings</span></div><div class="stat-item"><b>'+districts+'</b><span>Districts covered</span></div><div class="stat-item"><b>'+(minRent?'₹'+minRent:'—')+'</b><span>Starting monthly rent</span></div><div class="stat-item"><b>24/7</b><span>Help desk support</span></div></div><div class="section-head"><div><span class="eyebrow">Explore properties</span><h2>'+(r==='owner'?'నా Property Listings':'మీ కోసం ఇళ్లు & Flats')+'</h2></div><p>మీకు సరిపోయే ప్రాంతాన్ని ఎంచుకోండి</p></div><select id="dist" aria-label="District"><option value="">అన్ని districts</option>'+opts+'</select><div id="list" class="grid"></div>';
 return ceo+homeIntro}
 function list(){$('list').innerHTML=S.homes.filter(h=>!dist||h.district===dist).map(card).join('')||'<p>ఇక్కడ ఇంకా ఇళ్లు లేవు.</p>'}
 function draw(){$('adm').style.display=$('adm2').style.display=$('ceo').style.display=S.role?'none':'block';$('app').innerHTML=view();
