@@ -1,4 +1,5 @@
-<!doctype html><html><head><base target="_top"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RK Rentals</title>
+<!doctype html><html><head><base target="_top"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>RK Rentals</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Noto+Sans+Telugu:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -28,35 +29,27 @@ nav button{background:#fff;border:0;color:#10233f;margin:0}
 nav button.on{color:#1d4ed8;background:#e8eefc}
 #msg{position:fixed;bottom:4.6rem;left:1rem;right:1rem;text-align:center;background:#10233f;color:#fff;border-radius:10px;padding:.6rem;margin:0}
 #msg:empty{display:none}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem}
-.stat{background:#fff;border:1px solid #dde4f1;border-top:4px solid #f4b400;border-radius:14px;padding:.6rem .3rem;text-align:center;font-size:.8rem}
-.stat b{display:block;font-size:1.5rem;line-height:1.3;color:#1d4ed8}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}
-.acts button{margin:0;border:0;border-radius:14px;padding:1rem .5rem;background:linear-gradient(160deg,#0b5563,#127c71)}
-.acts button+button{background:linear-gradient(160deg,#1d4ed8,#4338ca)}
-.acts small{display:block;font-weight:400}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
-.steps{margin:.3rem 0 0;padding-left:1.2rem}
-.help{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
-.help .ic{display:inline-flex;width:2.6rem;height:2.6rem;border-radius:50%;align-items:center;justify-content:center;background:#1d4ed8}
-.help .ic.wa{background:#25d366}
-.help .ic svg{width:1.4rem;height:1.4rem;fill:#fff}
 </style></head><body>
 <header class="banner"><button id="adm" data-go="who" data-nav>Login / Register</button>
 <svg viewBox="0 0 56 40" aria-hidden="true"><path d="M28 0 56 22h-8v18H34V27H22v13H8V22H0z"/></svg>
 <h1>RK RENTALS</h1><p>తెలంగాణ అద్దె ఇళ్లు</p></header>
 <main class="wrap"><div id="app">Loading...</div>
-<div class="panel"><div class="help">Help desk: <a href="tel:9652729260">9652729260</a><a class="ic" href="tel:9652729260" aria-label="Call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.200.2 2.500.6 3.600.1.4 0 .8-.2 1.100z"/></svg></a><a class="ic wa" href="https://wa.me/919652729260" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200c-1.500 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100-1.500-.7-2.500-1.600-3.300-3-.200-.4.200-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.7.700-1 1.500-.9 2.500.1 1 .7 2 1.400 3 1.500 2 3.200 3.300 5.400 3.900 1.800.5 2.500.2 3-.3.400-.4.600-1.200.5-1.400z"/></svg></a></div><a href="mailto:rameshantony99@gmail.com">rameshantony99@gmail.com</a><button id="ceo" data-go="admin" data-nav>CEO</button></div></main>
+<div class="panel">Help desk: <a href="tel:9652729260">9652729260</a><br><a href="mailto:rameshantony99@gmail.com">rameshantony99@gmail.com</a><button id="ceo" data-go="admin" data-nav>CEO</button></div></main>
 <p id="msg" role="status"></p><nav id="nav"></nav>
 <script>
-const DIST=['Adilabad','Bhadradri Kothagudem','Hanumakonda','Hyderabad','Jagtial','Jangaon','Jayashankar Bhupalpally','Jogulamba Gadwal','Kamareddy','Karimnagar','Khammam','Kumuram Bheem Asifabad','Mahabubabad','Mahabubnagar','Mancherial','Medak','Medchal-Malkajgiri','Mulugu','Nagarkurnool','Nalgonda','Narayanpet','Nirmal','Nizamabad','Peddapalli','Rajanna Sircilla','Rangareddy','Sangareddy','Siddipet','Suryapet','Vikarabad','Wanaparthy','Warangal','Yadadri Bhuvanagiri'];
+// GitHub Pages lo vaadali ante ikkada Web App /exec URL pettandi
 const API='https://script.google.com/macros/s/AKfycbxV1l3NgjlKZ5UE3wZ1Lg3My4j9Qyh-JeEDdasJIU6m52PqHyaZRPu5iGRKwNrhD2ARdw/exec';
+const FEE=49;
+const QR='https://drive.google.com/thumbnail?id=14jogXD0JqZ4vquq-AiDD1pXv3jVXw9bq&sz=w800',UPI='9652729260-4@ybl';
+const DIST=['Adilabad','Bhadradri Kothagudem','Hanumakonda','Hyderabad','Jagtial','Jangaon','Jayashankar Bhupalpally','Jogulamba Gadwal','Kamareddy','Karimnagar','Khammam','Kumuram Bheem Asifabad','Mahabubabad','Mahabubnagar','Mancherial','Medak','Medchal-Malkajgiri','Mulugu','Nagarkurnool','Nalgonda','Narayanpet','Nirmal','Nizamabad','Peddapalli','Rajanna Sircilla','Rangareddy','Sangareddy','Siddipet','Suryapet','Vikarabad','Wanaparthy','Warangal','Yadadri Bhuvanagiri'];
 let S={token:'',role:'',homes:[]},busy=false,page='home',who='tenant',dist='',sel='',want='';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const opts=DIST.map(d=>'<option>'+d+'</option>').join('');
 const pic=p=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(p)+'&sz=w800';
 function call(a,d,after){if(busy)return;busy=true;$('msg').textContent='Please wait...';
-fetch(API,{method:'POST',credentials:'omit',body:JSON.stringify({action:a,token:S.token,d:d})}).then(x=>x.json()).then(x=>{if(x.error)throw new Error(x.error);busy=false;S=x.ok;$('msg').textContent='';if(after)after(S);draw()}).catch(e=>{busy=false;$('msg').textContent=e.message})}
+const ok=r=>{busy=false;S=r;$('msg').textContent='';if(after)after(r);draw()},fail=e=>{busy=false;$('msg').textContent=e.message};
+if(window.google&&google.script){google.script.run.withSuccessHandler(ok).withFailureHandler(fail).api(a,S.token,d);return}
+fetch(API,{method:'POST',body:JSON.stringify({action:a,token:S.token,d:d})}).then(r=>r.json()).then(j=>{if(j.error)throw new Error(j.error);ok(j.ok)}).catch(fail)}
 const go=(label,p,cls,extra)=>'<button class="'+(cls||'')+'" data-go="'+p+'" '+(extra||'')+'>'+label+'</button>';
 const btn=(label,a,d,cls)=>'<button class="'+(cls||'')+'" data-a="'+a+'" data-d="'+esc(JSON.stringify(d||{}))+'">'+label+'</button>';
 const field=(id,hint,type)=>'<input id="'+id+'" placeholder="'+hint+'" type="'+(type||'text')+'">';
@@ -65,30 +58,22 @@ const g=e.target.closest('[data-go]');
 if(g){page=g.dataset.go;if(g.dataset.who)who=g.dataset.who;if(g.dataset.id)sel=g.dataset.id;if(g.dataset.nav!==undefined)want='';$('msg').textContent='';draw();window.scrollTo(0,0);return}
 const b=e.target.closest('[data-a]');if(!b)return;const d=JSON.parse(b.dataset.d),a=b.dataset.a;
 if(d.op==='delete'&&b.textContent!=='Confirm delete'){b.textContent='Confirm delete';return}
+if(a==='pay')d.utr=$('utr').value.trim();
 if(d.op==='rent')d.rent=$('r'+d.id).value;
 if(d.reset){d.pass=$('p'+d.id).value;if(!d.pass)return}
 call(a,d,a==='logout'?()=>{page='home';want=''}:null)});
 
-const card=h=>'<article class="card"><img src="'+pic(h.photos[0])+'" alt="Photo" data-go="detail" data-id="'+h.id+'"><div><span class="price">₹'+h.rent+'</span> / నెల<br><b>'+esc(h.type)+', '+esc(h.area)+'</b><br>'+esc(h.district)+go('Photos చూడండి','detail','alt','data-id="'+h.id+'"')+(S.role==='admin'?btn('Remove House','home',{id:h.id,op:'delete'},'red'):'')+'</div></article>';
-function payBox(h,title){let x;
-if(h.url)x='<a class="btn" href="'+esc(h.url)+'" target="_blank" rel="noopener">Razorpay లో ₹100 pay చేయండి</a>'+btn('Payment చేశాను','view',{},'alt');
-else if(h.pay==='pending')x='<p>Payment verify అవుతోంది.</p>'+btn('Refresh','view');
-else x=(h.pay==='rejected'?'<p>Payment పూర్తి కాలేదు. మళ్లీ try చేయండి.</p>':'')+btn('₹100 payment మొదలుపెట్టండి','pay',{home:h.id});
-return '<div class="panel"><h2>'+title+'</h2>'+x+'</div>'}
+const card=h=>'<article class="card"><img src="'+pic(h.photos[0])+'" alt="Photo" data-go="detail" data-id="'+h.id+'"><div><span class="price">₹'+h.rent+'</span> / నెల<br><b>'+esc(h.type)+', '+esc(h.area)+'</b><br>'+esc(h.district)+go('Photos చూడండి','detail','alt','data-id="'+h.id+'"')+'</div></article>';
+function payBox(h,title){if(h.pay==='pending')return '<div class="panel">Payment verify అవుతోంది. కొంతసేపటి తర్వాత Refresh నొక్కండి.'+btn('Refresh','view')+'</div>';
+return '<div class="panel"><h2>'+title+'</h2>'+(h.pay==='rejected'?'<p>Payment reject అయింది. సరైన UTR ఇవ్వండి.</p>':'')+'<img class="qr" src="'+QR+'" alt="UPI QR"><p>NUNAVATH RAMESH<br>'+UPI+'</p><a class="btn alt" href="upi://pay?pa='+UPI+'&pn=RK%20Rentals&am='+FEE+'&cu=INR">UPI app తో ₹'+FEE+' pay చేయండి</a>'+field('utr','12 అంకెల UTR')+btn('Payment submit చేయండి','pay',{home:h.id})+'</div>'}
 function detail(h){const r=S.role;let x='';
 if(r==='admin')x='<div class="panel">Owner: '+esc(h.phone)+' ('+(h.live?'Live':'Hidden')+')<input id="r'+h.id+'" type="number" value="'+h.rent+'">'+btn('Rent save','home',{id:h.id,op:'rent'})+btn(h.live?'Hide':'Show','home',{id:h.id,op:h.live?'hide':'show'},'alt')+btn('Delete','home',{id:h.id,op:'delete'},'red')+'</div>';
-else if(r==='owner')x=!h.paid?payBox(h,'చివరి step: ₹100 చెల్లించి post చేయండి'):h.live?'<p>మీ illu post అయింది.</p>'+btn('Rent కి ఇచ్చేశాను','home',{id:h.id,op:'hide'},'alt'):'<p>Hidden</p>';
+else if(r==='owner')x=!h.paid?payBox(h,'చివరి step: ₹'+FEE+' చెల్లించి post చేయండి'):h.live?'<p>మీ illu post అయింది.</p>'+btn('Rent కి ఇచ్చేశాను','home',{id:h.id,op:'hide'},'alt'):'<p>Hidden</p>';
 else if(r==='tenant'){if(h.phone)x='<a class="btn" href="tel:'+esc(h.phone)+'">Call '+esc(h.phone)+'</a>';
-else x=want===h.id||h.pay?payBox(h,'Owner number కోసం ₹100 చెల్లించండి'):go('నచ్చింది, owner number కావాలి','detail','','data-want="1" id="like"')}
+else x=want===h.id||h.pay?payBox(h,'Owner number కోసం ₹'+FEE+' చెల్లించండి'):go('నచ్చింది, owner number కావాలి','detail','','data-want="1" id="like"')}
 else x=go('నచ్చింది, owner number కావాలి','auth','','data-who="tenant" id="like"');
 return go('వెనక్కి','home','alt')+h.photos.map(p=>'<img class="shot" src="'+pic(p)+'" alt="Room photo">').join('')+'<h2>'+esc(h.type)+', '+esc(h.area)+'</h2><p>'+esc(h.district)+'<br><span class="price">₹'+h.rent+'</span> / నెల</p>'+x}
 function form(reg){const admin=page==='admin';return '<div class="panel"><h2>'+(admin?'CEO login':reg?'Register':'Login')+'</h2>'+(reg?field('name','మీ పేరు'):'')+(admin?'':field('phone','10 అంకెల phone','tel'))+field('pass','Password','password')+'<button id="send">'+(reg?'Register':'Login')+'</button>'+(admin?'':go(reg?'Account ఉంది, login':'కొత్త account',reg?'login':'reg','alt'))+'</div>'}
-const stat=(n,l)=>'<div class="stat"><b>'+n+'</b>'+l+'</div>';
-function dash(){const r=S.role,H=S.homes;if(r==='owner')return '';
-if(r==='admin')return '<div class="stats">'+stat(H.length,'మొత్తం ఇళ్లు')+stat(H.filter(h=>h.live).length,'Live')+stat(H.filter(h=>!h.live).length,'Hidden')+stat(S.users.length,'Users')+stat(S.pays.length,'Pending payments')+stat('₹'+S.total,'Total')+'</div>';
-let t='';
-if(!r)t+='<div class="acts">'+go('Need House<small>అద్దె ఇల్లు కావాలి</small>','auth','','data-who="tenant" data-nav')+go('Add House<small>మీ ఇల్లు post చేయండి</small>','auth','','data-who="owner" data-nav')+'</div>';
-return t+'<div class="panel"><b>ఎలా పని చేస్తుంది?</b><ol class="steps"><li>District ఎంచుకుని ఇళ్లు చూడండి</li><li>Register / Login అవ్వండి</li></ol></div>'}
 function view(){const r=S.role;
 if(page==='detail'){const h=S.homes.find(x=>x.id===sel);if(h)return detail(h);page='home'}
 if(!r){
@@ -96,19 +81,17 @@ if(page==='who')return '<h2>మీరు ఎవరు?</h2>'+go('నా illu ren
 if(page==='auth')return '<h2>'+(who==='owner'?'Owner':'Tenant')+'</h2>'+go('Login','login')+go('Register','reg','alt');
 if(page==='login'||page==='admin')return form(false);
 if(page==='reg')return form(true)}
-if((r==='owner'||r==='admin')&&page==='add')return '<div class="panel"><h2>కొత్త illu post చేయండి</h2><select id="district"><option value="">District ఎంచుకోండి</option>'+opts+'</select><select id="type"><option>Room</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option></select>'+field('area','Area / ఊరు')+field('rent','నెల అద్దె ₹','number')+'<label>Photos (1 నుంచి 5)<input id="ph" type="file" accept="image/*" multiple></label><button id="add">'+(r==='admin'?'Post చేయండి':'తర్వాత: payment')+'</button></div>';
+if(r==='owner'&&page==='add')return '<div class="panel"><h2>కొత్త illu post చేయండి</h2><select id="district"><option value="">District ఎంచుకోండి</option>'+opts+'</select><select id="type"><option>Room</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option></select>'+field('area','Area / ఊరు')+field('rent','నెల అద్దె ₹','number')+'<label>Photos (1 నుంచి 5)<input id="ph" type="file" accept="image/*" multiple></label><button id="add">తర్వాత: payment</button></div>';
 if(r&&page==='acct'){let t='<h2>'+esc(S.name)+'</h2>';
-if(r==='admin')t+=dash()+go('+ Add House','add')+go('Payments ('+S.pays.length+'), ₹'+S.total,'pays')+go('Users ('+S.users.length+')','users','alt');
-t+=btn('Refresh','view',{},'alt')+btn('Logout','logout',{},'red');
-if(r==='admin')t+='<h2>ఇళ్లు</h2><div class="grid">'+(S.homes.map(card).join('')||'<p>ఇళ్లు లేవు.</p>')+'</div>';
-return t}
+if(r==='admin')t+=go('Payments ('+S.pays.length+'), ₹'+S.total,'pays')+go('Users ('+S.users.length+')','users','alt');
+return t+btn('Refresh','view',{},'alt')+btn('Logout','logout',{},'red')}
 if(r==='admin'&&page==='pays')return S.pays.map(p=>'<div class="panel">'+p.kind+'<br>'+esc(p.who)+'<br>UTR '+esc(p.utr)+btn('Approve','verify',{id:p.id,ok:true})+btn('Reject','verify',{id:p.id,ok:false},'red')+'</div>').join('')||'<p>Pending payments లేవు.</p>';
-if(r==='admin'&&page==='users')return S.users.map(x=>'<div class="panel">'+esc(x.name)+' ('+x.role+') '+esc(x.phone)+'<div class="pair">'+btn(x.blocked?'Unblock':'Block','user',{id:x.id},'alt')+btn('Remove','removeuser',{id:x.id,op:'delete'},'red')+'</div>'+field('p'+x.id,'కొత్త password')+btn('Reset password','user',{id:x.id,reset:true})+'</div>').join('');
-return dash()+(r==='owner'?'<h2>నా ఇళ్లు</h2>':'<h2>అద్దె ఇళ్లు</h2>')+'<select id="dist" aria-label="District"><option value="">అన్ని districts</option>'+opts+'</select><div id="list" class="grid"></div>'}
+if(r==='admin'&&page==='users')return S.users.map(x=>'<div class="panel">'+esc(x.name)+' ('+x.role+') '+esc(x.phone)+btn(x.blocked?'Unblock':'Block','user',{id:x.id},'alt')+field('p'+x.id,'కొత్త password')+btn('Reset password','user',{id:x.id,reset:true})+'</div>').join('');
+return (r==='owner'?'<h2>నా ఇళ్లు</h2>':'<h2>అద్దె ఇళ్లు</h2>')+'<select id="dist" aria-label="District"><option value="">అన్ని districts</option>'+opts+'</select><div id="list" class="grid"></div>'}
 function list(){$('list').innerHTML=S.homes.filter(h=>!dist||h.district===dist).map(card).join('')||'<p>ఇక్కడ ఇంకా ఇళ్లు లేవు.</p>'}
 function draw(){$('adm').style.display=$('ceo').style.display=S.role?'none':'block';$('app').innerHTML=view();
-const tab=(l,p,extra)=>go(l,p,page===p&&(p!=='auth'||(extra||'').includes(who))?'on':'','data-nav '+(extra||''));
-$('nav').innerHTML=tab('Main Menu','home')+(S.role==='owner'||S.role==='admin'?tab('Add House','add'):S.role?'':tab('Add House','auth','data-who="owner"'))+(S.role?tab('Account','acct'):tab('Need House','auth','data-who="tenant"'));
+const tab=(l,p,extra)=>go(l,p,page===p?'on':'','data-nav '+(extra||''));
+$('nav').innerHTML=tab('Home','home')+(S.role==='owner'?tab('Add illu','add'):S.role?'':tab('Add illu','auth','data-who="owner"'))+(S.role?tab('Account','acct'):tab('Login','who'));
 if($('like'))$('like').addEventListener('click',()=>{want=sel});
 if($('dist')){$('dist').value=dist;$('dist').onchange=()=>{dist=$('dist').value;list()};list()}
 if($('send'))$('send').onclick=()=>{const admin=page==='admin';call(page==='reg'?'register':'login',{role:admin?'admin':who,name:$('name')?$('name').value.trim():'',phone:admin?'admin':$('phone').value.trim(),pass:$('pass').value},()=>{page=admin?'acct':want&&who==='tenant'?'detail':who==='owner'?'add':'home';if(want)sel=want})};
