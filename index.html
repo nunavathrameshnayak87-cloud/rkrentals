@@ -179,9 +179,66 @@ nav button.on,nav button:hover{background:#d6a84f;color:#10283a;border-color:#f5
   .stats-bar .stat-item:nth-child(4){border-top:1px solid #ffffff35}
 }
 
+
+
+/* Two independent rental buttons; all other page styles remain unchanged */
+.rent-button{
+  position:absolute;
+  right:18px;
+  width:190px;
+  z-index:6;
+}
+.rent-button.post{top:62px}
+.rent-button.need{top:108px}
+.rent-button button{
+  display:block;
+  width:100%;
+  margin:0;
+  padding:10px 12px;
+  background:#fff;
+  color:#111;
+  border:1px solid #fff;
+  border-radius:10px;
+  font-size:.8rem;
+  font-weight:800;
+  text-align:center;
+  box-shadow:0 5px 14px #0002;
+}
+.rent-button button:hover{
+  background:#f1f1f1;
+  color:#111;
+  border-color:#ddd;
+}
+.banner{
+  min-height:205px;
+  padding-bottom:8px;
+}
+@media(max-width:700px){
+  .banner{
+    min-height:200px;
+    padding-bottom:8px;
+  }
+  .rent-button{
+    right:10px;
+    width:158px;
+  }
+  .rent-button.post{top:54px}
+  .rent-button.need{top:96px}
+  .rent-button button{
+    padding:8px 6px;
+    font-size:.7rem;
+  }
+}
+
 </style>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script></head><body>
 <header class="banner"><button id="adm" data-go="who" data-nav>Login / Register</button>
+<div class="rent-button post">
+<button type="button" data-go="auth" data-who="owner">POST FOR RENT</button>
+</div>
+<div class="rent-button need">
+<button type="button" data-go="auth" data-who="tenant">NEED FOR RENT</button>
+</div>
 <button id="ceo" data-go="admin" data-nav>CEO</button>
 <button id="adm2" data-go="alogin" data-nav>Admin Login</button>
 <svg viewBox="0 0 56 40" aria-hidden="true"><path d="M28 0 56 22h-8v18H34V27H22v13H8V22H0z"/></svg>
