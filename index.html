@@ -68,7 +68,7 @@ function payBox(h,title){if(h.pay==='pending')return '<div class="panel">Payment
 return '<div class="panel"><h2>'+title+'</h2>'+(h.pay==='rejected'?'<p>Payment reject అయింది. సరైన UTR ఇవ్వండి.</p>':'')+'<img class="qr" src="'+QR+'" alt="UPI QR"><p>NUNAVATH RAMESH<br>'+UPI+'</p><a class="btn alt" href="upi://pay?pa='+UPI+'&pn=RK%20Rentals&am='+FEE+'&cu=INR">UPI app తో ₹'+FEE+' pay చేయండి</a>'+field('utr','12 అంకెల UTR')+btn('Payment submit చేయండి','pay',{home:h.id})+'</div>'}
 function detail(h){const r=S.role;let x='';
 if(r==='admin')x='<div class="panel">Owner: '+esc(h.phone)+' ('+(h.live?'Live':'Hidden')+')<input id="r'+h.id+'" type="number" value="'+h.rent+'">'+btn('Rent save','home',{id:h.id,op:'rent'})+btn(h.live?'Hide':'Show','home',{id:h.id,op:h.live?'hide':'show'},'alt')+btn('Delete','home',{id:h.id,op:'delete'},'red')+'</div>';
-else if(r==='owner')x=!h.paid?payBox(h,'చివరి step: ₹'+FEE+' చెల్లించి post చేయండి'):h.live?'<p>మీ illu post అయింది.</p>'+btn('Rent కి ఇచ్చేశాను','home',{id:h.id,op:'hide'},'alt'):'<p>Hidden</p>';
+else if(r==='owner')x=!h.paid?payBox(h,'చివరి step: ₹'+FEE+' చెల్లించి post చేయండి'):h.live?'<p>మీ illu post అయింది.</p>'+btn('Rent కి ఇచ్చేశాను','home',{id:h.id,op:'hide'},'alt'):'<p>Hidden</p>',x+=btn('Post remove చేయండి','home',{id:h.id,op:'delete'},'red');
 else if(r==='tenant'){if(h.phone)x='<a class="btn" href="tel:'+esc(h.phone)+'">Call '+esc(h.phone)+'</a>';
 else x=want===h.id||h.pay?payBox(h,'Owner number కోసం ₹'+FEE+' చెల్లించండి'):go('నచ్చింది, owner number కావాలి','detail','','data-want="1" id="like"')}
 else x=go('నచ్చింది, owner number కావాలి','auth','','data-who="tenant" id="like"');
@@ -81,7 +81,7 @@ if(page==='who')return '<h2>మీరు ఎవరు?</h2>'+go('నా illu ren
 if(page==='auth')return '<h2>'+(who==='owner'?'Owner':'Tenant')+'</h2>'+go('Login','login')+go('Register','reg','alt');
 if(page==='login'||page==='admin')return form(false);
 if(page==='reg')return form(true)}
-if(r==='owner'&&page==='add')return '<div class="panel"><h2>కొత్త illu post చేయండి</h2><select id="district"><option value="">District ఎంచుకోండి</option>'+opts+'</select><select id="type"><option>Room</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option></select>'+field('area','Area / ఊరు')+field('rent','నెల అద్దె ₹','number')+'<label>Photos (1 నుంచి 5)<input id="ph" type="file" accept="image/*" multiple></label><button id="add">తర్వాత: payment</button></div>';
+if((r==='owner'||r==='admin')&&page==='add')return '<div class="panel"><h2>కొత్త illu post చేయండి</h2><select id="district"><option value="">District ఎంచుకోండి</option>'+opts+'</select><select id="type"><option>Room</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option></select>'+field('area','Area / ఊరు')+field('rent','నెల అద్దె ₹','number')+'<label>Photos (1 నుంచి 5)<input id="ph" type="file" accept="image/*" multiple></label><button id="add">'+(r==='admin'?'Post చేయండి':'తర్వాత: payment')+'</button></div>';
 if(r&&page==='acct'){let t='<h2>'+esc(S.name)+'</h2>';
 if(r==='admin')t+=go('Payments ('+S.pays.length+'), ₹'+S.total,'pays')+go('Users ('+S.users.length+')','users','alt');
 return t+btn('Refresh','view',{},'alt')+btn('Logout','logout',{},'red')}
@@ -91,7 +91,7 @@ return (r==='owner'?'<h2>నా ఇళ్లు</h2>':'<h2>అద్దె ఇ�
 function list(){$('list').innerHTML=S.homes.filter(h=>!dist||h.district===dist).map(card).join('')||'<p>ఇక్కడ ఇంకా ఇళ్లు లేవు.</p>'}
 function draw(){$('adm').style.display=$('ceo').style.display=S.role?'none':'block';$('app').innerHTML=view();
 const tab=(l,p,extra)=>go(l,p,page===p?'on':'','data-nav '+(extra||''));
-$('nav').innerHTML=tab('Home','home')+(S.role==='owner'?tab('Add illu','add'):S.role?'':tab('Add illu','auth','data-who="owner"'))+(S.role?tab('Account','acct'):tab('Login','who'));
+$('nav').innerHTML=tab('Home','home')+(S.role==='owner'?tab('Add illu','add'):S.role==='admin'?tab('Add home','add'):S.role?'':tab('Add illu','auth','data-who="owner"'))+(S.role?tab('Account','acct'):tab('Login','who'));
 if($('like'))$('like').addEventListener('click',()=>{want=sel});
 if($('dist')){$('dist').value=dist;$('dist').onchange=()=>{dist=$('dist').value;list()};list()}
 if($('send'))$('send').onclick=()=>{const admin=page==='admin';call(page==='reg'?'register':'login',{role:admin?'admin':who,name:$('name')?$('name').value.trim():'',phone:admin?'admin':$('phone').value.trim(),pass:$('pass').value},()=>{page=admin?'acct':want&&who==='tenant'?'detail':who==='owner'?'add':'home';if(want)sel=want})};
