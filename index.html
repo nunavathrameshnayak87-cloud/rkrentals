@@ -245,6 +245,8 @@ nav button.on,nav button:hover{background:#d6a84f;color:#10283a;border-color:#f5
 // To use on GitHub Pages, put the Web App /exec URL here
 const API='https://script.google.com/macros/s/AKfycbxV1l3NgjlKZ5UE3wZ1Lg3My4j9Qyh-JeEDdasJIU6m52PqHyaZRPu5iGRKwNrhD2ARdw/exec';
 const FEE=49;
+const SITE='https://nunavathrameshnayak87-cloud.github.io/rkrentals/?via=share';
+const shareMsg=()=>(S.role==='owner'||S.role==='tenant')&&S.ref?'Use my referral code '+S.ref.code+' when you register on RK Rentals: '+SITE:'RK Rentals: '+SITE;
 const DIST=['Adilabad','Bhadradri Kothagudem','Hanumakonda','Hyderabad','Jagtial','Jangaon','Jayashankar Bhupalpally','Jogulamba Gadwal','Kamareddy','Karimnagar','Khammam','Kumuram Bheem Asifabad','Mahabubabad','Mahabubnagar','Mancherial','Medak','Medchal-Malkajgiri','Mulugu','Nagarkurnool','Nalgonda','Narayanpet','Nirmal','Nizamabad','Peddapalli','Rajanna Sircilla','Rangareddy','Sangareddy','Siddipet','Suryapet','Vikarabad','Wanaparthy','Warangal','Yadadri Bhuvanagiri'];
 let S={token:'',role:'',homes:[]},busy=false,page='home',who='tenant',dist='',sel='',want='';
 let picked=[],fphone='',newloc='',boss=false;
@@ -309,7 +311,7 @@ if(page==='reg')return form(true);
 }
 if((r==='owner'||r==='admin')&&page==='add')return '<div class="panel"><h2>Post a new house</h2><select id="district"><option value="">Select district</option>'+opts+'</select><select id="type"><option>Room</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option></select>'+field('area','Area / Town')+field('rent','Monthly rent ₹','number')+'<label>Tenant Mobile Number Required?<select id="tenantMobileRequired"><option value="no">No</option><option value="yes">Yes</option></select></label>'+(r==='admin'?'<label>Add mobile number<input id="ophone" type="tel" maxlength="10" placeholder="Owner mobile (10 digits)"></label>':'')+'<label>Photos (1 to 5)<input id="ph" type="file" accept="image/*" multiple></label><div id="thumbs" class="thumbs"></div>'+infoFields({},'')+'<button type="button" class="alt" id="getloc">'+(newloc?'📍 Location added ✅':'📍 Add house location (if you are at the house)')+'</button><button id="add">'+(r==='admin'||S.free?'Post':'Next: payment')+'</button></div>';
 const back='',stat=(n,l)=>'<div class="panel"><b>'+n+'</b>'+l+'</div>',f=S.ref;
-if(f&&page==='refer'){const msg='Use my referral code '+f.code+' when you register on RK Rentals: '+API;
+if(f&&page==='refer'){const msg='Use my referral code '+f.code+' when you register on RK Rentals: '+SITE;
 return '<h2>Refer & Earn</h2><div class="panel"><p>Your referral code</p><div class="code">'+f.code+'</div><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(msg)+'">💬 Share on WhatsApp</a></div><div class="panel">1. Share your code<br>2. They must register with that code<br>3. For every ₹'+FEE+' payment they make, you get ₹20. You can refer any number of people</div>'+back}
 if(f&&page==='wallet'){const wait=f.wd.some(w=>w.status==='pending');
 return '<h2>Wallet</h2><div class="stats">'+stat('₹'+f.bal,'Balance')+stat('₹'+f.earned,'Total earnings')+'</div><div class="panel">'+(wait?'Your request is pending.':f.bal>=100?field('upi','UPI ID (e.g. name@ybl)')+btn('₹'+f.bal+' Withdraw request','withdraw'):'You need ₹'+(100-f.bal)+' more to withdraw.')+'</div>'+f.wd.map(w=>'<div class="panel">'+w.date+' · ₹'+w.amt+' · <b>'+w.status+'</b></div>').join('')+back}
@@ -330,7 +332,7 @@ if(r==='admin'&&page==='users')return S.users.map(x=>'<div class="panel">'+esc(x
 const ceo=r==='admin'?'<div class="panel"><h2>'+(boss?'CEO':'Admin')+' Dashboard</h2>'+go('➕ Add home','add')+go('🗑️ Remove home','rentals','red')+(boss?go('📊 Site statistics','stats')+go('Owners ('+S.users.filter(x=>x.role==='owner').length+')','owners','alt'):'')+go('Rentals ('+S.homes.length+')','rentals','alt')+go('Tenants ('+S.users.filter(x=>x.role==='tenant').length+')','tenants','alt')+go('Withdraw requests ('+S.wd.length+')','wd')+go('Payments ('+S.pays.length+'), ₹'+S.total,'pays','alt')+go('🔒 Reset password / Block users ('+S.users.length+')','users','alt')+btn('Refresh','view',{},'alt')+btn('Logout','logout',{},'red')+'</div>':'';
 const totalHomes=S.homes.length, districts=[...new Set(S.homes.map(h=>h.district).filter(Boolean))].length, minRent=S.homes.length?Math.min(...S.homes.map(h=>Number(h.rent)||0)):0;
 const homeIntro='<div class="section-head"><div><h2>'+(r==='owner'?'My Property Listings':'Houses & Flats for you')+'</h2></div><p>Select your preferred district</p></div><select id="dist" aria-label="District"><option value="">All districts</option>'+opts+'</select><div id="list" class="grid"></div>';
-return r==='admin'?ceo:homeIntro}
+return r==='admin'?ceo:(r?go('👤 My Account (Wallet / Refer)','acct'):'')+homeIntro}
 function list(){$('list').innerHTML=S.homes.filter(h=>!dist||h.district===dist).map(card).join('')||'<p>No houses here yet.</p>'}
 function draw(){$('adm').style.display=$('adm2').style.display=$('ceo').style.display=S.role?'none':'block';$('app').innerHTML=view();
 $('navMain').classList.toggle('on',page==='home');$('navBack').classList.toggle('on',page!=='home');
@@ -358,5 +360,5 @@ async function shrink(f){const i=await createImageBitmap(f),k=Math.min(1,1000/Ma
 call('view');
 let first=false;try{first=!localStorage.getItem('rk_seen');localStorage.setItem('rk_seen','1')}catch(e){}
 extra('x_visit',{first:first,via:location.search.includes('via=share')}).catch(()=>{});
-$('share').onclick=()=>{extra('x_share').catch(()=>{});window.open('https://wa.me/?text='+encodeURIComponent('RK Rentals: '+location.origin+location.pathname+'?via=share'),'_blank')};
+$('share').onclick=()=>{extra('x_share').catch(()=>{});window.open('https://wa.me/?text='+encodeURIComponent(shareMsg()),'_blank')};
 </script></body></html>
