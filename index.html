@@ -1,4 +1,4 @@
-<!doctype html><html><head><base target="_top"><meta charset="utf-8">
+<!doctype html><html lang="en"><head><base target="_top"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>RK Rentals</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Noto+Sans+Telugu:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -53,7 +53,7 @@ nav button:hover,nav button.on{background:linear-gradient(135deg,#f0d18a,#bd8a2d
 #msg{background:#10120f;border-color:#d5a83f;color:#fff;font-weight:700}
 .wrap>.panel:last-child{color:#454239}
 .wrap>.panel:last-child a{color:#714900}
-/* Telugu glyphs use a heavier native Telugu font weight throughout */
+/* Font settings */
 body,button,input,select,textarea,.btn{font-family:'DM Sans','Noto Sans Telugu',sans-serif;font-synthesis:weight}
 :lang(te),h2,h3,p,button,.btn,label{ text-rendering:optimizeLegibility }
 @media(max-width:700px){.home-intro{padding:23px}.home-intro h2{font-size:1.75rem}.stats .panel b{font-size:1.55rem}}
@@ -236,24 +236,24 @@ nav button.on,nav button:hover{background:#d6a84f;color:#10283a;border-color:#f5
 <button id="ceo" data-go="admin" data-nav>CEO</button>
 <button id="adm2" data-go="alogin" data-nav>Admin Login</button>
 <svg viewBox="0 0 56 40" aria-hidden="true"><path d="M28 0 56 22h-8v18H34V27H22v13H8V22H0z"/></svg>
-<h1>RK RENTALS</h1><p>తెలంగాణలో మీ కలల ఇల్లు… మీకు దగ్గరగా.</p></header>
+<h1>RK RENTALS</h1><p>Your dream home in Telangana… close to you.</p></header>
 <main class="wrap"><div id="app">Loading...</div>
 <div class="panel">Help desk: <a href="tel:9652729260">9652729260</a><br><a href="mailto:rameshantony99@gmail.com">rameshantony99@gmail.com</a><p>Vidyanagar, Karimnagar, Telangana 505001</p><p><a href="https://nunavathrameshnayak87-cloud.github.io/rkrentals/about.html" target="_top">About Us</a> · <a href="https://nunavathrameshnayak87-cloud.github.io/rkrentals/contact.html" target="_top">Contact Us</a> · <a href="https://nunavathrameshnayak87-cloud.github.io/rkrentals/pricing.html" target="_top">Pricing</a> · <a href="https://nunavathrameshnayak87-cloud.github.io/rkrentals/terms.html" target="_top">Terms & Conditions</a> · <a href="https://nunavathrameshnayak87-cloud.github.io/rkrentals/privacy.html" target="_top">Privacy Policy</a> · <a href="https://nunavathrameshnayak87-cloud.github.io/rkrentals/refund.html" target="_top">Refund & Cancellation</a></p></div></main>
 <p id="msg" role="status"></p>
 <nav id="bottomNav" aria-label="Main navigation"><button type="button" id="navMain">Main Menu</button><button type="button" id="navBack">Back</button></nav>
 <script>
-// GitHub Pages lo vaadali ante ikkada Web App /exec URL pettandi
+// To use on GitHub Pages, put the Web App /exec URL here
 const API='https://script.google.com/macros/s/AKfycbxV1l3NgjlKZ5UE3wZ1Lg3My4j9Qyh-JeEDdasJIU6m52PqHyaZRPu5iGRKwNrhD2ARdw/exec';
 const FEE=49;
 const DIST=['Adilabad','Bhadradri Kothagudem','Hanumakonda','Hyderabad','Jagtial','Jangaon','Jayashankar Bhupalpally','Jogulamba Gadwal','Kamareddy','Karimnagar','Khammam','Kumuram Bheem Asifabad','Mahabubabad','Mahabubnagar','Mancherial','Medak','Medchal-Malkajgiri','Mulugu','Nagarkurnool','Nalgonda','Narayanpet','Nirmal','Nizamabad','Peddapalli','Rajanna Sircilla','Rangareddy','Sangareddy','Siddipet','Suryapet','Vikarabad','Wanaparthy','Warangal','Yadadri Bhuvanagiri'];
 let S={token:'',role:'',homes:[]},busy=false,page='home',who='tenant',dist='',sel='',want='';
 let picked=[],fphone='',newloc='';
-function locate(done){if(!navigator.geolocation){$('msg').textContent='ఈ device లో location లేదు';return}$('msg').textContent='Location తీసుకుంటోంది...';
-navigator.geolocation.getCurrentPosition(p=>{$('msg').textContent='';done(p.coords.latitude.toFixed(6)+','+p.coords.longitude.toFixed(6))},()=>{$('msg').textContent='Location permission Allow చేయండి, GPS on చేయండి'},{enableHighAccuracy:true,timeout:15000})}
-const RULES='Rules / conditions (ఉదా: Advance 2 నెలలు, current bill extra, family మాత్రమే, pets వద్దు, రాత్రి 10 తర్వాత gate close)';
-const infoFields=(h,p)=>'<label>ఎన్ని rooms<input id="'+p+'rooms" type="number" min="1" max="20" value="'+(h.rooms||'')+'"></label><label>Address (House no, Street, Landmark)<input id="'+p+'address" value="'+esc(h.address||'')+'"></label><label>'+RULES+'<textarea id="'+p+'rules" maxlength="1000">'+esc(h.rules||'')+'</textarea></label>';
+function locate(done){if(!navigator.geolocation){$('msg').textContent='Location is not available on this device';return}$('msg').textContent='Getting location...';
+navigator.geolocation.getCurrentPosition(p=>{$('msg').textContent='';done(p.coords.latitude.toFixed(6)+','+p.coords.longitude.toFixed(6))},()=>{$('msg').textContent='Please allow location permission and turn on GPS'},{enableHighAccuracy:true,timeout:15000})}
+const RULES='Rules / conditions (e.g. 2 months advance, current bill extra, family only, no pets, gate closes after 10 PM)';
+const infoFields=(h,p)=>'<label>Number of rooms<input id="'+p+'rooms" type="number" min="1" max="20" value="'+(h.rooms||'')+'"></label><label>Address (House no, Street, Landmark)<input id="'+p+'address" value="'+esc(h.address||'')+'"></label><label>'+RULES+'<textarea id="'+p+'rules" maxlength="1000">'+esc(h.rules||'')+'</textarea></label>';
 const readInfo=p=>({rooms:$(p+'rooms').value,address:$(p+'address').value.trim(),rules:$(p+'rules').value.trim()});
-const dirs=h=>'<a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(h.loc||h.area+', '+h.district+', Telangana')+'">🗺️ Map directions'+(h.loc?'':' (area వరకు)')+'</a>';
+const dirs=h=>'<a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(h.loc||h.area+', '+h.district+', Telangana')+'">🗺️ Map directions'+(h.loc?'':' (area only)')+'</a>';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const opts=DIST.map(d=>'<option>'+d+'</option>').join('');
 const pic=p=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(p)+'&sz=w800';
@@ -273,57 +273,57 @@ if(d.op==='rent')d.rent=$('r'+d.id).value;
 if(a==='withdraw')d.upi=$('upi').value.trim();
 if(d.reset){d.pass=$('p'+d.id).value;if(!d.pass)return}
 call(a,d,a==='logout'?()=>{page='home';want='';picked=[];newloc=''}:a==='order'?r=>{if(r.order)openPay(r.order,d.home)}:a==='check'?r=>checked(r,d.home):null)});
-function checked(r,id){const h=r.homes.find(x=>x.id===id);if(h&&(r.role==='owner'?h.paid:h.phone))$('msg').textContent='Payment success ✅';else $('msg').textContent='Payment ఇంకా రాలేదు. కొంతసేపటి తర్వాత status check చేయండి.'}
-function openPay(o,home){if(!window.Razorpay){$('msg').textContent='Razorpay load కాలేదు. Page refresh చేయండి.';return}
+function checked(r,id){const h=r.homes.find(x=>x.id===id);if(h&&(r.role==='owner'?h.paid:h.phone))$('msg').textContent='Payment success ✅';else $('msg').textContent='Payment not received yet. Please check the status after some time.'}
+function openPay(o,home){if(!window.Razorpay){$('msg').textContent='Razorpay did not load. Please refresh the page.';return}
 const z=new Razorpay({key:o.key,order_id:o.id,amount:o.amount,currency:'INR',name:'RK Rentals',description:'RK Rentals fee',handler:()=>call('check',{home:home},r=>checked(r,home))});
 z.open()}
 
-const card=h=>'<article class="card"><img src="'+pic(h.photos[0])+'" alt="Property photo" data-go="detail" data-id="'+h.id+'"><div><span class="eyebrow">'+esc(h.district)+'</span><div><span class="price">₹'+h.rent+'</span> <span style="color:#77736c;font-size:.85rem">/ month</span></div><b>'+esc(h.type)+', '+esc(h.area)+'</b>'+go('Property details చూడండి','detail','property-details','data-id="'+h.id+'"')+(S.role==='admin'?btn('Remove home','home',{id:h.id,op:'delete'},'red'):'')+'</div></article>';
-function payBox(h,title){if(h.pay==='pending')return '<div class="panel">Payment verify అవుతోంది. కొంతసేపటి తర్వాత Refresh నొక్కండి.'+btn('Refresh','view')+'</div>';
-return '<div class="panel"><h2>'+title+'</h2>'+btn('₹'+FEE+' Pay చేయండి','order',{home:h.id})+(h.pay==='created'?'<p>Money cut అయ్యి ఉంటే:</p>'+btn('Payment status check','check',{home:h.id},'alt'):'')+'</div>'}
+const card=h=>'<article class="card"><img src="'+pic(h.photos[0])+'" alt="Property photo" data-go="detail" data-id="'+h.id+'"><div><span class="eyebrow">'+esc(h.district)+'</span><div><span class="price">₹'+h.rent+'</span> <span style="color:#77736c;font-size:.85rem">/ month</span></div><b>'+esc(h.type)+', '+esc(h.area)+'</b>'+go('View property details','detail','property-details','data-id="'+h.id+'"')+(S.role==='admin'?btn('Remove home','home',{id:h.id,op:'delete'},'red'):'')+'</div></article>';
+function payBox(h,title){if(h.pay==='pending')return '<div class="panel">Payment is being verified. Tap Refresh after some time.'+btn('Refresh','view')+'</div>';
+return '<div class="panel"><h2>'+title+'</h2>'+btn('₹'+FEE+' Pay','order',{home:h.id})+(h.pay==='created'?'<p>If money was deducted:</p>'+btn('Payment status check','check',{home:h.id},'alt'):'')+'</div>'}
 function detail(h){const r=S.role;let x='';
 if(r==='admin')x='<div class="panel">Owner: '+esc(h.phone)+' ('+(h.live?'Live':'Hidden')+')<input id="r'+h.id+'" type="number" value="'+h.rent+'">'+btn('Rent save','home',{id:h.id,op:'rent'})+btn(h.live?'Hide':'Show','home',{id:h.id,op:h.live?'hide':'show'},'alt')+btn('Delete','home',{id:h.id,op:'delete'},'red')+'</div>';
-else if(r==='owner')x=!h.paid?payBox(h,'చివరి step: ₹'+FEE+' చెల్లించి post చేయండి'):h.live?'<p>మీ illu post అయింది.</p>'+btn('Rent కి ఇచ్చేశాను','home',{id:h.id,op:'hide'},'alt'):'<p>Hidden</p>',x+=btn('Post remove చేయండి','home',{id:h.id,op:'delete'},'red');
-else if(r==='tenant'){if(h.phone)x='<div class="panel"><b>పూర్తి Address:</b><p class="info">'+esc(h.address||'Owner address ఇవ్వలేదు')+'</p></div><a class="btn" href="tel:+91'+esc(h.phone)+'">📞 Call '+esc(h.phone)+'</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/91'+esc(h.phone)+'?text='+encodeURIComponent('RK Rentals లో మీ '+h.type+', '+h.area+' చూశాను')+'">💬 WhatsApp</a>'+dirs(h);
-else x=want===h.id||h.pay?payBox(h,'పూర్తి Address & Owner Contact కోసం ₹'+FEE+' చెల్లించండి'):go('Get Address & Contact','detail','','data-want="1" id="like"')}
-else x=go('నచ్చింది, owner number కావాలి','auth','','data-who="tenant" id="like"');
-if(r==='owner'||r==='admin')x+=(h.loc?dirs(h):'')+'<button class="alt" id="sethome">📍 ఇంటి దగ్గర ఉన్నాను: location save</button>';
-if(r==='owner'||r==='admin')x+='<div class="panel"><h2>Details / rules మార్చండి</h2>'+infoFields(h,'e')+'<button id="saveinfo">Details save</button></div>';
+else if(r==='owner')x=!h.paid?payBox(h,'Final step: pay ₹'+FEE+' to publish your post'):h.live?'<p>Your house has been posted.</p>'+btn('Mark as rented out','home',{id:h.id,op:'hide'},'alt'):'<p>Hidden</p>',x+=btn('Remove post','home',{id:h.id,op:'delete'},'red');
+else if(r==='tenant'){if(h.phone)x='<div class="panel"><b>Full Address:</b><p class="info">'+esc(h.address||'Owner has not given an address')+'</p></div><a class="btn" href="tel:+91'+esc(h.phone)+'">📞 Call '+esc(h.phone)+'</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/91'+esc(h.phone)+'?text='+encodeURIComponent('I saw your '+h.type+', '+h.area+' on RK Rentals')+'">💬 WhatsApp</a>'+dirs(h);
+else x=want===h.id||h.pay?payBox(h,'To see the full Address & Owner Contact, pay ₹'+FEE+''):go('Get Address & Contact','detail','','data-want="1" id="like"')}
+else x=go('I like it, I want the owner number','auth','','data-who="tenant" id="like"');
+if(r==='owner'||r==='admin')x+=(h.loc?dirs(h):'')+'<button class="alt" id="sethome">📍 I am at the house: save location</button>';
+if(r==='owner'||r==='admin')x+='<div class="panel"><h2>Edit details / rules</h2>'+infoFields(h,'e')+'<button id="saveinfo">Details save</button></div>';
 return h.photos.map(p=>'<img class="shot" src="'+pic(p)+'" alt="Room photo">').join('')+'<h2>'+esc(h.type)+', '+esc(h.area)+'</h2><p>'+esc(h.district)+'<br><span class="price">₹'+h.rent+'</span> / month</p>'+(h.rooms?'<p><b>Rooms:</b> '+h.rooms+'</p>':'')+(h.rules?'<div class="panel"><h2>Owner rules / conditions</h2><p class="info">'+esc(h.rules)+'</p></div>':'')+((r==='tenant'||!r)?(h.phone?'':''):(h.address?'<p><b>Address:</b> '+esc(h.address)+'</p>':''))+x}
-function form(reg){const admin=page==='admin';return '<div class="panel"><h2>'+(admin?'CEO login':reg?'Register':'Login')+'</h2>'+(reg?field('name','మీ పేరు')+field('ref','Referral code (ఉంటే)'):'')+(admin?'':field('phone','10 అంకెల phone','tel'))+field('pass','Password','password')+'<button id="send">'+(reg?'Register':'Login')+'</button>'+(admin?'':go(reg?'Account ఉంది, login':'కొత్త account',reg?'login':'reg','alt')+(reg?'':go('Password మర్చిపోయారా?','forgot','alt')))+'</div>'}
+function form(reg){const admin=page==='admin';return '<div class="panel"><h2>'+(admin?'CEO login':reg?'Register':'Login')+'</h2>'+(reg?field('name','Your name')+field('ref','Referral code (if any)'):'')+(admin?'':field('phone','10-digit phone','tel'))+field('pass','Password','password')+'<button id="send">'+(reg?'Register':'Login')+'</button>'+(admin?'':go(reg?'Have an account? Login':'Create new account',reg?'login':'reg','alt')+(reg?'':go('Forgot password?','forgot','alt')))+'</div>'}
 function view(){const r=S.role;
 if(page==='detail'){const h=S.homes.find(x=>x.id===sel);if(h)return detail(h);page='home'}
 if(!r){
-if(page==='who')return '<h2>మీరు ఎవరు?</h2>'+go('నా illu rent కి ఇస్తాను (Owner)','auth','','data-who="owner"')+go('Rent కి illu కావాలి (Tenant)','auth','alt','data-who="tenant"');
+if(page==='who')return '<h2>Who are you?</h2>'+go('I want to rent out my house (Owner)','auth','','data-who="owner"')+go('I need a house for rent (Tenant)','auth','alt','data-who="tenant"');
 if(page==='auth')return '<h2>'+(who==='owner'?'Owner':'Tenant')+'</h2>'+go('Login','login')+go('Register','reg','alt');
 if(page==='login'||page==='admin')return form(false);
-const help='<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/919652729260?text='+encodeURIComponent('RK Rentals password reset కావాలి')+'">💬 Help desk WhatsApp</a>';
-if(page==='forgot')return '<div class="panel"><h2>Password మర్చిపోయారా?</h2>'+field('phone','Register చేసిన 10 అంకెల phone','tel')+'<button id="sendotp">OTP పంపండి</button>'+help+'</div>';
-if(page==='otp')return '<div class="panel"><h2>కొత్త password</h2><p>'+esc(fphone)+' కి account ఉంటే OTP వస్తుంది.</p>'+field('otp','6 అంకెల OTP','tel')+field('pass','కొత్త password (6+)','password')+'<button id="reset">Password మార్చండి</button>'+go('OTP మళ్ళీ పంపండి','forgot','alt')+help+'</div>';
+const help='<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/919652729260?text='+encodeURIComponent('I need to reset my RK Rentals password')+'">💬 Help desk WhatsApp</a>';
+if(page==='forgot')return '<div class="panel"><h2>Forgot password?</h2>'+field('phone','Registered 10-digit phone','tel')+'<button id="sendotp">Send OTP</button>'+help+'</div>';
+if(page==='otp')return '<div class="panel"><h2>New password</h2><p>'+esc(fphone)+' - if an account exists, an OTP will be sent.</p>'+field('otp','6-digit OTP','tel')+field('pass','New password (6+)','password')+'<button id="reset">Change password</button>'+go('Send OTP again','forgot','alt')+help+'</div>';
 if(page==='reg')return form(true);
 if(page==='alogin')return '<div class="panel"><h2>Admin Login</h2>'+field('phone','Mobile number','tel')+field('pass','Password','password')+'<button id="aown">Owner page login</button><button class="alt" id="aten">Tenant page login</button></div>'}
-if((r==='owner'||r==='admin')&&page==='add')return '<div class="panel"><h2>కొత్త illu post చేయండి</h2><select id="district"><option value="">District ఎంచుకోండి</option>'+opts+'</select><select id="type"><option>Room</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option></select>'+field('area','Area / ఊరు')+field('rent','నెల అద్దె ₹','number')+'<label>Tenant Mobile Number Required?<select id="tenantMobileRequired"><option value="no">No</option><option value="yes">Yes</option></select></label>'+(r==='admin'?field('ophone','Owner phone (10 అంకెలు)','tel'):'')+'<label>Photos (1 నుంచి 5)<input id="ph" type="file" accept="image/*" multiple></label><div id="thumbs" class="thumbs"></div>'+infoFields({},'')+'<button type="button" class="alt" id="getloc">'+(newloc?'📍 Location add అయింది ✅':'📍 ఇంటి location add చేయండి (ఇంటి దగ్గర ఉంటే)')+'</button><button id="add">'+(r==='admin'||S.free?'Post చేయండి':'తర్వాత: payment')+'</button></div>';
+if((r==='owner'||r==='admin')&&page==='add')return '<div class="panel"><h2>Post a new house</h2><select id="district"><option value="">Select district</option>'+opts+'</select><select id="type"><option>Room</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option></select>'+field('area','Area / Town')+field('rent','Monthly rent ₹','number')+'<label>Tenant Mobile Number Required?<select id="tenantMobileRequired"><option value="no">No</option><option value="yes">Yes</option></select></label>'+(r==='admin'?field('ophone','Owner phone (10 digits)','tel'):'')+'<label>Photos (1 to 5)<input id="ph" type="file" accept="image/*" multiple></label><div id="thumbs" class="thumbs"></div>'+infoFields({},'')+'<button type="button" class="alt" id="getloc">'+(newloc?'📍 Location added ✅':'📍 Add house location (if you are at the house)')+'</button><button id="add">'+(r==='admin'||S.free?'Post':'Next: payment')+'</button></div>';
 const back='',stat=(n,l)=>'<div class="panel"><b>'+n+'</b>'+l+'</div>',f=S.ref;
-if(f&&page==='refer'){const msg='RK Rentals లో register చేసేటప్పుడు నా referral code '+f.code+' వాడండి: '+API;
-return '<h2>Refer & Earn</h2><div class="panel"><p>మీ referral code</p><div class="code">'+f.code+'</div><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(msg)+'">💬 WhatsApp లో share</a></div><div class="panel">1. మీ code share చేయండి<br>2. వారు ఆ code తో register అవ్వాలి<br>3. వారు చేసే ప్రతి ₹'+FEE+' payment కి మీకు ₹20. ఎంతమందినైనా refer చేయవచ్చు</div>'+back}
+if(f&&page==='refer'){const msg='Use my referral code '+f.code+' when you register on RK Rentals: '+API;
+return '<h2>Refer & Earn</h2><div class="panel"><p>Your referral code</p><div class="code">'+f.code+'</div><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(msg)+'">💬 Share on WhatsApp</a></div><div class="panel">1. Share your code<br>2. They must register with that code<br>3. For every ₹'+FEE+' payment they make, you get ₹20. You can refer any number of people</div>'+back}
 if(f&&page==='wallet'){const wait=f.wd.some(w=>w.status==='pending');
-return '<h2>Wallet</h2><div class="stats">'+stat('₹'+f.bal,'Balance')+stat('₹'+f.earned,'మొత్తం సంపాదన')+'</div><div class="panel">'+(wait?'మీ request pending లో ఉంది.':f.bal>=100?field('upi','UPI ID (ఉదా: name@ybl)')+btn('₹'+f.bal+' Withdraw request','withdraw'):'Withdraw కి ఇంకా ₹'+(100-f.bal)+' కావాలి.')+'</div>'+f.wd.map(w=>'<div class="panel">'+w.date+' · ₹'+w.amt+' · <b>'+w.status+'</b></div>').join('')+back}
-if(f&&page==='pass')return '<div class="panel"><h2>Password మార్చండి</h2>'+field('old','పాత password','password')+field('new','కొత్త password (6+)','password')+'<button id="change">Save</button></div>'+back;
-if(r==='admin'&&page==='wd')return '<h2>Withdraw requests</h2>'+(S.wd.map(w=>'<div class="panel"><b>₹'+w.amt+'</b><br>'+esc(w.who)+'<br>UPI: '+esc(w.upi)+btn('Paid (money పంపాను)','payout',{id:w.id,ok:true})+btn('Reject','payout',{id:w.id,ok:false},'red')+'</div>').join('')||'<p>Pending requests లేవు.</p>');
+return '<h2>Wallet</h2><div class="stats">'+stat('₹'+f.bal,'Balance')+stat('₹'+f.earned,'Total earnings')+'</div><div class="panel">'+(wait?'Your request is pending.':f.bal>=100?field('upi','UPI ID (e.g. name@ybl)')+btn('₹'+f.bal+' Withdraw request','withdraw'):'You need ₹'+(100-f.bal)+' more to withdraw.')+'</div>'+f.wd.map(w=>'<div class="panel">'+w.date+' · ₹'+w.amt+' · <b>'+w.status+'</b></div>').join('')+back}
+if(f&&page==='pass')return '<div class="panel"><h2>Change password</h2>'+field('old','Old password','password')+field('new','New password (6+)','password')+'<button id="change">Save</button></div>'+back;
+if(r==='admin'&&page==='wd')return '<h2>Withdraw requests</h2>'+(S.wd.map(w=>'<div class="panel"><b>₹'+w.amt+'</b><br>'+esc(w.who)+'<br>UPI: '+esc(w.upi)+btn('Paid (money sent)','payout',{id:w.id,ok:true})+btn('Reject','payout',{id:w.id,ok:false},'red')+'</div>').join('')||'<p>No pending requests.</p>');
 if(r&&page==='acct'){let t='<h2>'+esc(S.name)+'</h2>';
 if(r==='admin')t+=go('Payments ('+S.pays.length+'), ₹'+S.total,'pays')+go('Users ('+S.users.length+')','users','alt');
-if(f)t+='<div class="stats">'+stat('₹'+f.bal,'Wallet')+stat('₹'+f.earned,'సంపాదన')+stat(f.joined,'Join అయినవారు')+stat(f.paid,'Bonus payments')+'</div>'+go('🎁 Refer & Earn','refer')+go('💰 Wallet / Withdraw','wallet')+go('🔒 Password మార్చండి','pass','alt');
+if(f)t+='<div class="stats">'+stat('₹'+f.bal,'Wallet')+stat('₹'+f.earned,'Earnings')+stat(f.joined,'Joined users')+stat(f.paid,'Bonus payments')+'</div>'+go('🎁 Refer & Earn','refer')+go('💰 Wallet / Withdraw','wallet')+go('🔒 Change password','pass','alt');
 if(r==='admin')t+=go('Withdraw requests ('+S.wd.length+')','wd');
 return t+btn('Refresh','view',{},'alt')+btn('Logout','logout',{},'red')}
-if(r==='admin'&&page==='pays')return S.pays.map(p=>'<div class="panel">'+p.kind+'<br>'+esc(p.who)+'<br>UTR '+esc(p.utr)+btn('Approve','verify',{id:p.id,ok:true})+btn('Reject','verify',{id:p.id,ok:false},'red')+'</div>').join('')||'<p>Pending payments లేవు.</p>';
-if(r==='admin'&&page==='rentals')return '<h2>Rentals ('+S.homes.length+')</h2>'+go('Back to CEO Panel','home','alt')+'<div class="grid">'+(S.homes.map(card).join('')||'<p>Rentals లేవు.</p>')+'</div>';
-if(r==='admin'&&page==='tenants')return '<h2>Tenants ('+S.users.filter(x=>x.role==='tenant').length+')</h2>'+go('Back to CEO Panel','home','alt')+(S.users.filter(x=>x.role==='tenant').map(x=>'<div class="panel"><b>'+esc(x.name)+'</b><br>Mobile: '+esc(x.phone)+'<br>Role: '+esc(x.role)+'<br>Status: '+(x.blocked?'Blocked':'Active')+btn(x.blocked?'Unblock':'Block','user',{id:x.id},'alt')+field('p'+x.id,'కొత్త password')+btn('Reset password','user',{id:x.id,reset:true})+'</div>').join('')||'<p>Tenants లేరు.</p>');
-if(r==='admin'&&page==='users')return S.users.map(x=>'<div class="panel">'+esc(x.name)+' ('+x.role+') '+esc(x.phone)+btn(x.blocked?'Unblock':'Block','user',{id:x.id},'alt')+btn(x.free?'Admin access తీసేయండి':'Admin access ఇవ్వండి','user',{id:x.id,op:'free'},'alt')+field('p'+x.id,'కొత్త password')+btn('Reset password','user',{id:x.id,reset:true})+btn('Remove user','removeuser',{id:x.id,op:'delete'},'red')+'</div>').join('');
+if(r==='admin'&&page==='pays')return S.pays.map(p=>'<div class="panel">'+p.kind+'<br>'+esc(p.who)+'<br>UTR '+esc(p.utr)+btn('Approve','verify',{id:p.id,ok:true})+btn('Reject','verify',{id:p.id,ok:false},'red')+'</div>').join('')||'<p>No pending payments.</p>';
+if(r==='admin'&&page==='rentals')return '<h2>Rentals ('+S.homes.length+')</h2>'+go('Back to CEO Panel','home','alt')+'<div class="grid">'+(S.homes.map(card).join('')||'<p>No rentals.</p>')+'</div>';
+if(r==='admin'&&page==='tenants')return '<h2>Tenants ('+S.users.filter(x=>x.role==='tenant').length+')</h2>'+go('Back to CEO Panel','home','alt')+(S.users.filter(x=>x.role==='tenant').map(x=>'<div class="panel"><b>'+esc(x.name)+'</b><br>Mobile: '+esc(x.phone)+'<br>Role: '+esc(x.role)+'<br>Status: '+(x.blocked?'Blocked':'Active')+btn(x.blocked?'Unblock':'Block','user',{id:x.id},'alt')+field('p'+x.id,'New password')+btn('Reset password','user',{id:x.id,reset:true})+'</div>').join('')||'<p>No tenants.</p>');
+if(r==='admin'&&page==='users')return S.users.map(x=>'<div class="panel">'+esc(x.name)+' ('+x.role+') '+esc(x.phone)+btn(x.blocked?'Unblock':'Block','user',{id:x.id},'alt')+btn(x.free?'Remove admin access':'Give admin access','user',{id:x.id,op:'free'},'alt')+field('p'+x.id,'New password')+btn('Reset password','user',{id:x.id,reset:true})+btn('Remove user','removeuser',{id:x.id,op:'delete'},'red')+'</div>').join('');
 const ceo=r==='admin'?'<div class="panel"><h2>CEO Panel</h2>'+go('Add home','add')+go('Rentals ('+S.homes.length+')','rentals','alt')+go('Tenants ('+S.users.filter(x=>x.role==='tenant').length+')','tenants','alt')+go('Withdraw requests ('+S.wd.length+')','wd')+go('Payments ('+S.pays.length+'), ₹'+S.total,'pays','alt')+go('Users - Block / Reset password ('+S.users.length+')','users','alt')+btn('Refresh','view',{},'alt')+btn('Logout','logout',{},'red')+'</div>':'';
 const totalHomes=S.homes.length, districts=[...new Set(S.homes.map(h=>h.district).filter(Boolean))].length, minRent=S.homes.length?Math.min(...S.homes.map(h=>Number(h.rent)||0)):0;
-const homeIntro='<div class="section-head"><div><h2>'+(r==='owner'?'నా Property Listings':'మీ కోసం ఇళ్లు & Flats')+'</h2></div><p>Select your preferred district</p></div><select id="dist" aria-label="District"><option value="">All districts</option>'+opts+'</select><div id="list" class="grid"></div>';
+const homeIntro='<div class="section-head"><div><h2>'+(r==='owner'?'My Property Listings':'Houses & Flats for you')+'</h2></div><p>Select your preferred district</p></div><select id="dist" aria-label="District"><option value="">All districts</option>'+opts+'</select><div id="list" class="grid"></div>';
 return ceo+homeIntro}
-function list(){$('list').innerHTML=S.homes.filter(h=>!dist||h.district===dist).map(card).join('')||'<p>ఇక్కడ ఇంకా ఇళ్లు లేవు.</p>'}
+function list(){$('list').innerHTML=S.homes.filter(h=>!dist||h.district===dist).map(card).join('')||'<p>No houses here yet.</p>'}
 function draw(){$('adm').style.display=$('adm2').style.display=$('ceo').style.display=S.role?'none':'block';$('app').innerHTML=view();
 $('navMain').classList.toggle('on',page==='home');$('navBack').classList.toggle('on',page!=='home');
 $('navMain').onclick=()=>{page='home';want='';draw();window.scrollTo(0,0)};
@@ -331,19 +331,19 @@ $('navBack').onclick=()=>{if(page==='detail'){page='home'}else if(page==='rental
 const tab=(l,p,extra)=>go(l,p,page===p?'on':'','data-nav '+(extra||''));
 
 if($('sendotp'))$('sendotp').onclick=()=>{const p=$('phone').value.trim();call('otp',{role:who,phone:p},()=>{fphone=p;page='otp'})};
-if($('reset'))$('reset').onclick=()=>call('reset',{role:who,phone:fphone,otp:$('otp').value.trim(),pass:$('pass').value},()=>{page='home';$('msg').textContent='Password మారింది ✅'});
+if($('reset'))$('reset').onclick=()=>call('reset',{role:who,phone:fphone,otp:$('otp').value.trim(),pass:$('pass').value},()=>{page='home';$('msg').textContent='Password changed ✅'});
 [['aown','owner','add'],['aten','tenant','home']].forEach(([id,as,next])=>{if($(id))$(id).onclick=()=>call('alogin',{as:as,phone:$('phone').value.trim(),pass:$('pass').value},()=>{page=next;want=''})});
-if($('change'))$('change').onclick=()=>call('changepass',{old:$('old').value,pass:$('new').value},()=>{$('msg').textContent='Password మారింది ✅'});
-if($('getloc'))$('getloc').onclick=()=>locate(v=>{newloc=v;$('getloc').textContent='📍 Location add అయింది ✅'});
-if($('sethome'))$('sethome').onclick=()=>locate(v=>call('home',{id:sel,op:'loc',loc:v},()=>{$('msg').textContent='Location save అయింది ✅'}));
-if($('saveinfo'))$('saveinfo').onclick=()=>call('home',{id:sel,op:'info',...readInfo('e')},()=>{$('msg').textContent='Details save అయ్యాయి ✅'});
+if($('change'))$('change').onclick=()=>call('changepass',{old:$('old').value,pass:$('new').value},()=>{$('msg').textContent='Password changed ✅'});
+if($('getloc'))$('getloc').onclick=()=>locate(v=>{newloc=v;$('getloc').textContent='📍 Location added ✅'});
+if($('sethome'))$('sethome').onclick=()=>locate(v=>call('home',{id:sel,op:'loc',loc:v},()=>{$('msg').textContent='Location saved ✅'}));
+if($('saveinfo'))$('saveinfo').onclick=()=>call('home',{id:sel,op:'info',...readInfo('e')},()=>{$('msg').textContent='Details saved ✅'});
 if($('like'))$('like').addEventListener('click',()=>{want=sel;draw()});
 if($('dist')){$('dist').value=dist;$('dist').onchange=()=>{dist=$('dist').value;list()};list()}
 if($('send'))$('send').onclick=()=>{const admin=page==='admin';call(page==='reg'?'register':'login',{role:admin?'admin':who,name:$('name')?$('name').value.trim():'',ref:$('ref')?$('ref').value:'',phone:admin?'admin':$('phone').value.trim(),pass:$('pass').value},()=>{page=admin?'home':want&&who==='tenant'?'detail':who==='owner'?'add':'home';if(want)sel=want})};
-if($('ph')){thumbs();$('ph').onchange=()=>{const all=picked.concat([...$('ph').files]);picked=all.slice(0,5);$('ph').value='';$('msg').textContent=all.length>5?'5 photos మాత్రమే':'';thumbs()}}
-if($('add'))$('add').onclick=async()=>{if(!picked.length){$('msg').textContent='కనీసం 1 photo పెట్టండి';return}if(!$('district').value){$('msg').textContent='District ఎంచుకోండి';return}
+if($('ph')){thumbs();$('ph').onchange=()=>{const all=picked.concat([...$('ph').files]);picked=all.slice(0,5);$('ph').value='';$('msg').textContent=all.length>5?'Only 5 photos allowed':'';thumbs()}}
+if($('add'))$('add').onclick=async()=>{if(!picked.length){$('msg').textContent='Add at least 1 photo';return}if(!$('district').value){$('msg').textContent='Select district';return}
 try{const photos=await Promise.all(picked.map(shrink)),old=S.homes.map(h=>h.id);
-call('add',{district:$('district').value,type:$('type').value,area:$('area').value.trim(),rent:$('rent').value,photos:photos,phone:$('ophone')?$('ophone').value.trim():'',tenantMobileRequired:$('tenantMobileRequired').value==='yes',loc:newloc,...readInfo('')},r=>{picked=[];newloc='';const n=r.homes.find(h=>!old.includes(h.id));page=n?'detail':'home';if(n)sel=n.id})}catch(e){$('msg').textContent='Photo open కాలేదు. JPG వాడండి.'}}}
+call('add',{district:$('district').value,type:$('type').value,area:$('area').value.trim(),rent:$('rent').value,photos:photos,phone:$('ophone')?$('ophone').value.trim():'',tenantMobileRequired:$('tenantMobileRequired').value==='yes',loc:newloc,...readInfo('')},r=>{picked=[];newloc='';const n=r.homes.find(h=>!old.includes(h.id));page=n?'detail':'home';if(n)sel=n.id})}catch(e){$('msg').textContent='Could not open the photo. Please use JPG.'}}}
 function thumbs(){const t=$('thumbs');t.innerHTML='';picked.forEach((f,i)=>{const d=document.createElement('div'),m=document.createElement('img'),x=document.createElement('button');d.className='thumb';m.src=URL.createObjectURL(f);m.onload=()=>URL.revokeObjectURL(m.src);m.alt=f.name;x.type='button';x.textContent='✕';x.setAttribute('aria-label','Photo remove');x.onclick=()=>{picked.splice(i,1);thumbs()};d.append(m,x);t.append(d)})}
 async function shrink(f){const i=await createImageBitmap(f),k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.75).split(',')[1]}
 call('view');
