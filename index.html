@@ -260,7 +260,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const opts=DIST.map(d=>'<option>'+d+'</option>').join('');
 const pic=p=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(p)+'&sz=w800';
 function call(a,d,after){if(busy)return;busy=true;$('msg').textContent='Please wait...';
-const ok=r=>{busy=false;S=r;$('msg').textContent='';if(after)after(r);draw()},fail=e=>{busy=false;$('msg').textContent=e.message};
+const ok=r=>{busy=false;S=r;S.end=r.pass?Date.now()+r.pass.ms:0;$('msg').textContent='';if(after)after(r);draw()},fail=e=>{busy=false;$('msg').textContent=e.message};
 if(window.google&&google.script){google.script.run.withSuccessHandler(ok).withFailureHandler(fail).api(a,S.token,d);return}
 fetch(API,{method:'POST',body:JSON.stringify({action:a,token:S.token,d:d})}).then(r=>r.json()).then(j=>{if(j.error)throw new Error(j.error);ok(j.ok)}).catch(fail)}
 const go=(label,p,cls,extra)=>'<button class="'+(cls||'')+'" data-go="'+p+'" '+(extra||'')+'>'+label+'</button>';
@@ -287,7 +287,7 @@ function detail(h){const r=S.role;let x='';
 if(r==='admin')x='<div class="panel">Owner: '+esc(h.phone)+' ('+(h.live?'Live':'Hidden')+')<input id="r'+h.id+'" type="number" value="'+h.rent+'">'+btn('Rent save','home',{id:h.id,op:'rent'})+btn(h.live?'Hide':'Show','home',{id:h.id,op:h.live?'hide':'show'},'alt')+btn('Delete','home',{id:h.id,op:'delete'},'red')+'</div>';
 else if(r==='owner')x=!h.paid?payBox(h,'Final step: pay ₹'+FEE+' to publish your post'):h.live?'<p>Your house has been posted.</p>'+btn('Mark as rented out','home',{id:h.id,op:'hide'},'alt'):'<p>Hidden</p>',x+=btn('Remove post','home',{id:h.id,op:'delete'},'red');
 else if(r==='tenant'){if(h.phone)x='<div class="panel"><b>Full Address:</b><p class="info">'+esc(h.address||'Owner has not given an address')+'</p></div><a class="btn" href="tel:+91'+esc(h.phone)+'">📞 Call '+esc(h.phone)+'</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/91'+esc(h.phone)+'?text='+encodeURIComponent('I saw your '+h.type+', '+h.area+' on RK Rentals')+'">💬 WhatsApp</a>'+dirs(h);
-else x=want===h.id||h.pay?payBox(h,'To see the full Address & Owner Contact, pay ₹'+FEE+''):go('Get Address & Contact','detail','','data-want="1" id="like"')}
+else x=S.pass&&S.pass.left>0?btn('📞 Show address & number ('+S.pass.left+' left)','open',{home:h.id}):want===h.id||h.pay?payBox(h,'Pay ₹'+FEE+': 10 addresses & numbers for 30 minutes'):go('Get Address & Contact','detail','','data-want="1" id="like"')}
 else x=go('I like it, I want the owner number','auth','','data-who="tenant" id="like"');
 if(r==='owner'||r==='admin')x+=(h.loc?dirs(h):'')+'<button class="alt" id="sethome">📍 I am at the house: save location</button>';
 if(r==='owner'||r==='admin')x+='<div class="panel"><h2>Edit details / rules</h2>'+infoFields(h,'e')+'<button id="saveinfo">Details save</button></div>';
@@ -333,8 +333,10 @@ const ceo=r==='admin'?'<div class="panel"><h2>'+(boss?'CEO':'Admin')+' Dashboard
 const totalHomes=S.homes.length, districts=[...new Set(S.homes.map(h=>h.district).filter(Boolean))].length, minRent=S.homes.length?Math.min(...S.homes.map(h=>Number(h.rent)||0)):0;
 const homeIntro='<div class="section-head"><div><h2>'+(r==='owner'?'My Property Listings':'Houses & Flats for you')+'</h2></div><p>Select your preferred district</p></div><select id="dist" aria-label="District"><option value="">All districts</option>'+opts+'</select><div id="list" class="grid"></div>';
 return r==='admin'?ceo:(r?go('👤 My Account (Wallet / Refer)','acct'):'')+homeIntro}
+function tick(){if(!S.end)return;const t=Math.round((S.end-Date.now())/1000);if(t<=0){if(!busy){S.end=0;call('view')}return}if($('timer'))$('timer').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+setInterval(tick,1000);
 function list(){$('list').innerHTML=S.homes.filter(h=>!dist||h.district===dist).map(card).join('')||'<p>No houses here yet.</p>'}
-function draw(){$('adm').style.display=$('adm2').style.display=$('ceo').style.display=S.role?'none':'block';$('app').innerHTML=view();
+function draw(){$('adm').style.display=$('adm2').style.display=$('ceo').style.display=S.role?'none':'block';$('app').innerHTML=(S.end?'<div class="panel">⏱ <b id="timer"></b> left · '+S.pass.left+' more numbers</div>':'')+view();tick();
 $('navMain').classList.toggle('on',page==='home');$('navBack').classList.toggle('on',page!=='home');
 $('navMain').onclick=()=>{page='home';want='';draw();window.scrollTo(0,0)};
 $('navBack').onclick=()=>{if(page==='detail'){page='home'}else if(page==='rentals'||page==='tenants'||page==='wd'||page==='pays'||page==='users'){page='home'}else{page='home'}want='';draw();window.scrollTo(0,0)};
