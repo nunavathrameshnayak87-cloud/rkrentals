@@ -233,12 +233,6 @@ nav button.on,nav button:hover{background:#d6a84f;color:#10283a;border-color:#f5
 </style>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script></head><body>
 <header class="banner"><button id="adm" data-go="who" data-nav>Login / Register</button>
-<div class="rent-button post">
-<button type="button" data-go="auth" data-who="owner">POST FOR RENT</button>
-</div>
-<div class="rent-button need">
-<button type="button" data-go="auth" data-who="tenant">NEED FOR RENT</button>
-</div>
 <button id="ceo" data-go="admin" data-nav>CEO</button>
 <button id="adm2" data-go="alogin" data-nav>Admin Login</button>
 <svg viewBox="0 0 56 40" aria-hidden="true"><path d="M28 0 56 22h-8v18H34V27H22v13H8V22H0z"/></svg>
@@ -284,7 +278,7 @@ function openPay(o,home){if(!window.Razorpay){$('msg').textContent='Razorpay loa
 const z=new Razorpay({key:o.key,order_id:o.id,amount:o.amount,currency:'INR',name:'RK Rentals',description:'RK Rentals fee',handler:()=>call('check',{home:home},r=>checked(r,home))});
 z.open()}
 
-const card=h=>'<article class="card"><img src="'+pic(h.photos[0])+'" alt="Property photo" data-go="detail" data-id="'+h.id+'"><div><span class="eyebrow">'+esc(h.district)+'</span><div><span class="price">₹'+h.rent+'</span> <span style="color:#77736c;font-size:.85rem">/ నెల</span></div><b>'+esc(h.type)+', '+esc(h.area)+'</b>'+go('Property details చూడండి','detail','property-details','data-id="'+h.id+'"')+(S.role==='admin'?btn('Remove home','home',{id:h.id,op:'delete'},'red'):'')+'</div></article>';
+const card=h=>'<article class="card"><img src="'+pic(h.photos[0])+'" alt="Property photo" data-go="detail" data-id="'+h.id+'"><div><span class="eyebrow">'+esc(h.district)+'</span><div><span class="price">₹'+h.rent+'</span> <span style="color:#77736c;font-size:.85rem">/ month</span></div><b>'+esc(h.type)+', '+esc(h.area)+'</b>'+go('Property details చూడండి','detail','property-details','data-id="'+h.id+'"')+(S.role==='admin'?btn('Remove home','home',{id:h.id,op:'delete'},'red'):'')+'</div></article>';
 function payBox(h,title){if(h.pay==='pending')return '<div class="panel">Payment verify అవుతోంది. కొంతసేపటి తర్వాత Refresh నొక్కండి.'+btn('Refresh','view')+'</div>';
 return '<div class="panel"><h2>'+title+'</h2>'+btn('₹'+FEE+' Pay చేయండి','order',{home:h.id})+(h.pay==='created'?'<p>Money cut అయ్యి ఉంటే:</p>'+btn('Payment status check','check',{home:h.id},'alt'):'')+'</div>'}
 function detail(h){const r=S.role;let x='';
@@ -295,7 +289,7 @@ else x=want===h.id||h.pay?payBox(h,'పూర్తి Address & Owner Contact �
 else x=go('నచ్చింది, owner number కావాలి','auth','','data-who="tenant" id="like"');
 if(r==='owner'||r==='admin')x+=(h.loc?dirs(h):'')+'<button class="alt" id="sethome">📍 ఇంటి దగ్గర ఉన్నాను: location save</button>';
 if(r==='owner'||r==='admin')x+='<div class="panel"><h2>Details / rules మార్చండి</h2>'+infoFields(h,'e')+'<button id="saveinfo">Details save</button></div>';
-return h.photos.map(p=>'<img class="shot" src="'+pic(p)+'" alt="Room photo">').join('')+'<h2>'+esc(h.type)+', '+esc(h.area)+'</h2><p>'+esc(h.district)+'<br><span class="price">₹'+h.rent+'</span> / నెల</p>'+(h.rooms?'<p><b>Rooms:</b> '+h.rooms+'</p>':'')+(h.rules?'<div class="panel"><h2>Owner rules / conditions</h2><p class="info">'+esc(h.rules)+'</p></div>':'')+((r==='tenant'||!r)?(h.phone?'':''):(h.address?'<p><b>Address:</b> '+esc(h.address)+'</p>':''))+x}
+return h.photos.map(p=>'<img class="shot" src="'+pic(p)+'" alt="Room photo">').join('')+'<h2>'+esc(h.type)+', '+esc(h.area)+'</h2><p>'+esc(h.district)+'<br><span class="price">₹'+h.rent+'</span> / month</p>'+(h.rooms?'<p><b>Rooms:</b> '+h.rooms+'</p>':'')+(h.rules?'<div class="panel"><h2>Owner rules / conditions</h2><p class="info">'+esc(h.rules)+'</p></div>':'')+((r==='tenant'||!r)?(h.phone?'':''):(h.address?'<p><b>Address:</b> '+esc(h.address)+'</p>':''))+x}
 function form(reg){const admin=page==='admin';return '<div class="panel"><h2>'+(admin?'CEO login':reg?'Register':'Login')+'</h2>'+(reg?field('name','మీ పేరు')+field('ref','Referral code (ఉంటే)'):'')+(admin?'':field('phone','10 అంకెల phone','tel'))+field('pass','Password','password')+'<button id="send">'+(reg?'Register':'Login')+'</button>'+(admin?'':go(reg?'Account ఉంది, login':'కొత్త account',reg?'login':'reg','alt')+(reg?'':go('Password మర్చిపోయారా?','forgot','alt')))+'</div>'}
 function view(){const r=S.role;
 if(page==='detail'){const h=S.homes.find(x=>x.id===sel);if(h)return detail(h);page='home'}
@@ -327,7 +321,7 @@ if(r==='admin'&&page==='tenants')return '<h2>Tenants ('+S.users.filter(x=>x.role
 if(r==='admin'&&page==='users')return S.users.map(x=>'<div class="panel">'+esc(x.name)+' ('+x.role+') '+esc(x.phone)+btn(x.blocked?'Unblock':'Block','user',{id:x.id},'alt')+btn(x.free?'Admin access తీసేయండి':'Admin access ఇవ్వండి','user',{id:x.id,op:'free'},'alt')+field('p'+x.id,'కొత్త password')+btn('Reset password','user',{id:x.id,reset:true})+btn('Remove user','removeuser',{id:x.id,op:'delete'},'red')+'</div>').join('');
 const ceo=r==='admin'?'<div class="panel"><h2>CEO Panel</h2>'+go('Add home','add')+go('Rentals ('+S.homes.length+')','rentals','alt')+go('Tenants ('+S.users.filter(x=>x.role==='tenant').length+')','tenants','alt')+go('Withdraw requests ('+S.wd.length+')','wd')+go('Payments ('+S.pays.length+'), ₹'+S.total,'pays','alt')+go('Users - Block / Reset password ('+S.users.length+')','users','alt')+btn('Refresh','view',{},'alt')+btn('Logout','logout',{},'red')+'</div>':'';
 const totalHomes=S.homes.length, districts=[...new Set(S.homes.map(h=>h.district).filter(Boolean))].length, minRent=S.homes.length?Math.min(...S.homes.map(h=>Number(h.rent)||0)):0;
-const homeIntro='<div class="section-head"><div><span class="eyebrow">Explore properties</span><h2>'+(r==='owner'?'నా Property Listings':'మీ కోసం ఇళ్లు & Flats')+'</h2></div><p>మీకు సరిపోయే ప్రాంతాన్ని ఎంచుకోండి</p></div><select id="dist" aria-label="District"><option value="">అన్ని districts</option>'+opts+'</select><div id="list" class="grid"></div>';
+const homeIntro='<div class="section-head"><div><h2>'+(r==='owner'?'నా Property Listings':'మీ కోసం ఇళ్లు & Flats')+'</h2></div><p>Select your preferred district</p></div><select id="dist" aria-label="District"><option value="">All districts</option>'+opts+'</select><div id="list" class="grid"></div>';
 return ceo+homeIntro}
 function list(){$('list').innerHTML=S.homes.filter(h=>!dist||h.district===dist).map(card).join('')||'<p>ఇక్కడ ఇంకా ఇళ్లు లేవు.</p>'}
 function draw(){$('adm').style.display=$('adm2').style.display=$('ceo').style.display=S.role?'none':'block';$('app').innerHTML=view();
