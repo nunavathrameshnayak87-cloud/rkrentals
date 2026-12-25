@@ -347,7 +347,7 @@ if($('sethome'))$('sethome').onclick=()=>locate(v=>call('home',{id:sel,op:'loc',
 if($('saveinfo'))$('saveinfo').onclick=()=>call('home',{id:sel,op:'info',...readInfo('e')},()=>{$('msg').textContent='Details saved ✅'});
 if($('like'))$('like').addEventListener('click',()=>{want=sel;draw()});
 if($('dist')){$('dist').value=dist;$('dist').onchange=()=>{dist=$('dist').value;list()};list()}
-if($('send'))$('send').onclick=()=>{const admin=page==='admin'||page==='alogin';call(page==='reg'?'register':'login',{role:admin?'admin':who,name:$('name')?$('name').value.trim():'',ref:$('ref')?$('ref').value:'',phone:admin?'admin':$('phone').value.trim(),pass:$('pass').value},()=>{boss=page==='admin';page=admin?'home':want&&who==='tenant'?'detail':who==='owner'?'add':'home';if(want)sel=want})};
+if($('send'))$('send').onclick=()=>{const admin=page==='admin'||page==='alogin';call(page==='reg'?'register':'login',{ceo:page==='admin',role:admin?'admin':who,name:$('name')?$('name').value.trim():'',ref:$('ref')?$('ref').value:'',phone:admin?'admin':$('phone').value.trim(),pass:$('pass').value},()=>{boss=page==='admin';page=admin?'home':want&&who==='tenant'?'detail':who==='owner'?'add':'home';if(want)sel=want})};
 if($('ph')){thumbs();$('ph').onchange=()=>{const all=picked.concat([...$('ph').files]);picked=all.slice(0,5);$('ph').value='';$('msg').textContent=all.length>5?'Only 5 photos allowed':'';thumbs()}}
 if($('add'))$('add').onclick=async()=>{if(!picked.length){$('msg').textContent='Add at least 1 photo';return}if(!$('district').value){$('msg').textContent='Select district';return}
 if($('ophone')&&$('ophone').value.trim()&&!/^[6-9]\d{9}$/.test($('ophone').value.trim())){$('msg').textContent='Enter a valid 10-digit mobile number';return}
