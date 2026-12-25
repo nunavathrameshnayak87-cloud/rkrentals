@@ -234,7 +234,7 @@ nav button.on,nav button:hover{background:#d6a84f;color:#10283a;border-color:#f5
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script></head><body>
 <header class="banner"><button id="adm" data-go="who" data-nav>Login / Register</button>
 <button id="ceo" data-go="admin" data-nav>CEO</button>
-<button id="adm2" data-go="alogin" data-nav>Admin Login</button>
+<button id="adm2" data-go="alogin" data-nav>Admin</button>
 <svg viewBox="0 0 56 40" aria-hidden="true"><path d="M28 0 56 22h-8v18H34V27H22v13H8V22H0z"/></svg>
 <h1>RK RENTALS</h1><p>Your dream home in Telangana… close to you.</p></header>
 <main class="wrap"><div id="app">Loading...</div>
@@ -317,7 +317,7 @@ if(r==='admin')t+=go('Withdraw requests ('+S.wd.length+')','wd');
 return t+btn('Refresh','view',{},'alt')+btn('Logout','logout',{},'red')}
 if(r==='admin'&&page==='pays')return S.pays.map(p=>'<div class="panel">'+p.kind+'<br>'+esc(p.who)+'<br>UTR '+esc(p.utr)+btn('Approve','verify',{id:p.id,ok:true})+btn('Reject','verify',{id:p.id,ok:false},'red')+'</div>').join('')||'<p>No pending payments.</p>';
 if(r==='admin'&&page==='rentals')return '<h2>Rentals ('+S.homes.length+')</h2>'+go('Back to Dashboard','home','alt')+'<div class="grid">'+(S.homes.map(card).join('')||'<p>No rentals.</p>')+'</div>';
-if(r==='admin'&&page==='tenants')return '<h2>Tenants ('+S.users.filter(x=>x.role==='tenant').length+')</h2>'+go('Back to Dashboard','home','alt')+(S.users.filter(x=>x.role==='tenant').map(x=>'<div class="panel"><b>'+esc(x.name)+'</b><br>Mobile: '+esc(x.phone)+'<br>Role: '+esc(x.role)+'<br>Status: '+(x.blocked?'Blocked':'Active')+btn(x.blocked?'Unblock':'Block','user',{id:x.id},'alt')+field('p'+x.id,'New password')+btn('Reset password','user',{id:x.id,reset:true})+'</div>').join('')||'<p>No tenants.</p>');
+if(r==='admin'&&page==='tenants')return '<h2>Tenants ('+S.users.filter(x=>x.role==='tenant').length+')</h2>'+go('Back to Dashboard','home','alt')+(S.users.filter(x=>x.role==='tenant').map(x=>'<div class="panel"><b>'+esc(x.name)+'</b><br>Mobile: '+esc(x.phone)+'<br>Role: '+esc(x.role)+'<br>Status: '+(x.blocked?'Blocked':'Active')+btn(x.blocked?'Unblock':'Block','user',{id:x.id},'alt')+field('p'+x.id,'New password')+btn('Reset password','user',{id:x.id,reset:true})+btn('Remove','removeuser',{id:x.id,op:'delete'},'red')+'</div>').join('')||'<p>No tenants.</p>');
 if(r==='admin'&&page==='users')return S.users.map(x=>'<div class="panel">'+esc(x.name)+' ('+x.role+') '+esc(x.phone)+btn(x.blocked?'Unblock':'Block','user',{id:x.id},'alt')+btn(x.free?'Remove admin access':'Give admin access','user',{id:x.id,op:'free'},'alt')+field('p'+x.id,'New password')+btn('Reset password','user',{id:x.id,reset:true})+btn('Remove user','removeuser',{id:x.id,op:'delete'},'red')+'</div>').join('');
 const ceo=r==='admin'?'<div class="panel"><h2>Admin Dashboard</h2>'+go('➕ Add home','add')+go('🗑️ Remove home','rentals','red')+go('Rentals ('+S.homes.length+')','rentals','alt')+go('Tenants ('+S.users.filter(x=>x.role==='tenant').length+')','tenants','alt')+go('Withdraw requests ('+S.wd.length+')','wd')+go('Payments ('+S.pays.length+'), ₹'+S.total,'pays','alt')+go('🔒 Reset password / Block users ('+S.users.length+')','users','alt')+btn('Refresh','view',{},'alt')+btn('Logout','logout',{},'red')+'</div>':'';
 const totalHomes=S.homes.length, districts=[...new Set(S.homes.map(h=>h.district).filter(Boolean))].length, minRent=S.homes.length?Math.min(...S.homes.map(h=>Number(h.rent)||0)):0;
